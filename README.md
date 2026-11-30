@@ -1,10 +1,12 @@
-# 💍 ធៀបអញ្ជើញមង្គលការ — រុំ ដាវីន & សុិន សុជាតិ
+# 💍 ធៀបអញ្ជើញមង្គលការ — រុំ ដាវីន & ស៊ិន សុជាតិ
+
+> 📘 **ចង់កែដោយខ្លួនឯង?** អានឯកសារ [GUIDE-KH.md](GUIDE-KH.md)
 
 ធៀបអាពាហ៍ពិពាហ៍លើទូរស័ព្ទ (Mobile Wedding Invitation) — HTML/CSS/JS សុទ្ធ គ្មាន build, គ្មាន framework។
 
 ## ▶️ របៀបបើកមើល
 ```bash
-cd /Users/soramitsukh/Documents/Playwright/WeddingMobile
+cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
 python3 -m http.server 8080
 # បើក http://localhost:8080  (Chrome DevTools → mobile view)
 ```
@@ -15,7 +17,7 @@ python3 -m http.server 8080
 | ការកំណត់ | អត្ថន័យ |
 |---|---|
 | `dateConfirmed` | ប្ដូរទៅ `true` ពេលដឹងថ្ងៃច្បាស់ (បើ `false` គេហទំព័របង្ហាញ «ថ្ងៃ… ខែ… ឆ្នាំ…» និងបិទការរាប់ថយក្រោយ) |
-| `ceremonyDate` | ថ្ងៃមង្គលការ (ហែជំនូន → ជប់លៀង) ទម្រង់ `YYYY-MM-DD` |
+| `ceremonyDate` | ថ្ងៃមង្គលការ (ហែជំនូន → ពិសាភោជនាហារ) ទម្រង់ `YYYY-MM-DD` |
 | `rongDate` | ថ្ងៃចូលរោង (សែនក្រុងពាលី) |
 | `lunarText` | ថ្ងៃខែច័ន្ទគតិ (ជម្រើស) ឧ. `ថ្ងៃ៦រោច ខែមាឃ ឆ្នាំម្សាញ់…` |
 
