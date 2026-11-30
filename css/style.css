@@ -632,3 +632,75 @@ body.has-guest .cover-to{
   .gp-box{padding:14px 28px}
   .cover-guest{font-size:1.14rem}
 }
+
+/* =========================================================
+   🌐 ប៊ូតុងប្ដូរភាសា / LANGUAGE TOGGLE
+   ========================================================= */
+.lang-btn{
+  position:fixed;z-index:150;
+  top:calc(10px + env(safe-area-inset-top));right:12px;
+  display:flex;align-items:center;gap:2px;padding:3px;
+  border:1px solid rgba(192,139,119,.55);border-radius:999px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:0 4px 14px rgba(120,80,85,.2);
+  cursor:pointer;-webkit-appearance:none;appearance:none;
+}
+.lang-btn .lg-opt{
+  display:block;padding:2px 11px;border-radius:999px;
+  font-family:var(--font-kh);font-size:.78rem;font-weight:600;
+  line-height:1.85;letter-spacing:0;white-space:nowrap;
+  color:var(--ink-soft);transition:background .25s,color .25s;
+}
+.lang-btn .lg-opt[data-lang-opt="en"]{font-family:var(--font-en);letter-spacing:.06em;font-weight:600}
+.lang-btn .lg-opt.on{
+  background:linear-gradient(135deg,#C4808C,var(--maroon));
+  color:#FFF4EE;box-shadow:0 2px 8px rgba(168,95,107,.35);
+}
+.lang-btn:active{transform:scale(.96)}
+
+/* =========================================================
+   🔤 ទម្រង់អក្សរពេលជាភាសាអង់គ្លេស / ENGLISH TYPOGRAPHY
+   ចំណាំ៖ ឈ្មោះភ្ញៀវ និងនិមិត្តសញ្ញា «ដ & ស» នៅជាអក្សរខ្មែរដូចដើម
+   ========================================================= */
+body[data-lang="en"]{
+  --font-kh-title:'Cormorant Garamond', Georgia, serif;
+  line-height:1.75;
+}
+body[data-lang="en"] .cover-kh-sub{
+  font-family:var(--font-en);font-size:1rem;letter-spacing:.2em;
+  text-transform:uppercase;line-height:1.6;
+}
+body[data-lang="en"] .cover-title{
+  font-size:1.72rem;line-height:1.35;letter-spacing:.12em;
+  font-weight:500;text-transform:uppercase;
+}
+body[data-lang="en"] .kh-name{
+  font-size:1.46rem;line-height:1.5;letter-spacing:.1em;font-weight:500;
+}
+body[data-lang="en"] .cover-to,
+body[data-lang="en"] .cover-hint,
+body[data-lang="en"] .side-label{letter-spacing:.06em}
+body[data-lang="en"] .sec-title{
+  font-size:1.32rem;line-height:1.4;letter-spacing:.1em;
+  font-weight:500;text-transform:uppercase;
+}
+body[data-lang="en"] .cp-label{letter-spacing:.14em;text-transform:uppercase}
+body[data-lang="en"] .cp-name{font-size:1.2rem;line-height:1.45;letter-spacing:.07em;font-weight:500}
+body[data-lang="en"] .p-name{font-size:1.06rem;line-height:1.65}
+body[data-lang="en"] .invite-card p{line-height:1.82}
+body[data-lang="en"] .invite-card .thanks{line-height:1.6;letter-spacing:.06em}
+body[data-lang="en"] .day-label{line-height:1.5;letter-spacing:.09em;text-transform:uppercase}
+body[data-lang="en"] .t-name{font-size:1rem;line-height:1.55}
+body[data-lang="en"] .t-time{letter-spacing:.04em}
+body[data-lang="en"] .cd-box i{letter-spacing:.06em}
+body[data-lang="en"] .loc-line{font-size:1.02rem;line-height:1.65}
+body[data-lang="en"] .f-thanks{line-height:1.5;letter-spacing:.14em;text-transform:uppercase}
+body[data-lang="en"] .photo-fallback small{line-height:1.5}
+/* ឈ្មោះភ្ញៀវ + និមិត្តសញ្ញា = អក្សរខ្មែរជានិច្ច */
+body[data-lang="en"] .cover-guest{font-family:var(--font-kh);line-height:1.9;letter-spacing:0}
+body[data-lang="en"] .photo-fallback b{font-family:'Moul','Kantumruy Pro',serif}
+@media (max-width:360px){
+  body[data-lang="en"] .cover-title{font-size:1.5rem}
+  body[data-lang="en"] .kh-name{font-size:1.3rem}
+}
