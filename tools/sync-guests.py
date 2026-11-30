@@ -46,8 +46,31 @@ def main():
         if hit:
             wb.save(path)
 
-    for code, name in unknown.items():
-        print('  ⚠️  កូដ %s «%s» មានក្នុង guests.js តែគ្មានជួរក្នុង Excel' % (code, name))
+    # ឈ្មោះថ្មីក្នុង guests.js ដែលមិនទាន់មានក្នុង Excel -> បន្ថែមចូលសៀវភៅត្រឹមត្រូវ
+    books = sorted(BG.BOOKS, key=lambda b: -b[1])
+    added = {}
+    for code, name in sorted(unknown.items(), key=lambda kv: int(kv[0])):
+        n = int(code)
+        for fname, offset in books:
+            row = n - offset + 4
+            if offset <= n and 5 <= row <= BG.LAST_ROW:
+                added.setdefault(fname, []).append((row, code, name))
+                break
+        else:
+            print('  ⚠️  កូដ %s «%s» មិនចូលជួរសៀវភៅណាមួយ — រំលង' % (code, name))
+
+    for fname, items in added.items():
+        path = os.path.join(BG.DATA, fname)
+        wb = openpyxl.load_workbook(path)
+        ws = wb['បញ្ជីភ្ញៀវ']
+        for row, code, name in items:
+            cur = ws.cell(row, 2).value
+            if cur:
+                print('  ⚠️  កូដ %s៖ ជួរ %d មាន «%s» រួច — រំលង' % (code, row, cur))
+                continue
+            ws.cell(row, 2).value = name
+            print('  ➕ បន្ថែមចូល %s ជួរ %d៖ កូដ %s «%s»' % (fname, row, code, name))
+        wb.save(path)
 
     if changed:
         print('ផ្ទេរចូល Excel %d ឈ្មោះ៖' % len(changed))

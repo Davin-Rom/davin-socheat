@@ -17,6 +17,8 @@ PROJ = os.path.dirname(HERE)
 DATA = os.path.dirname(PROJ)
 OUT  = os.path.join(PROJ, 'js', 'guests.js')
 
+LAST_ROW = 204          # ជួរចុងក្រោយដែលមានរូបមន្តក្នុងឯកសារ Excel
+
 BOOKS = [
     ('Guest-List-Davin-Socheat.xlsx',      0),
     ('Guest-List-Davin-Socheat-2.xlsx', 1000),
