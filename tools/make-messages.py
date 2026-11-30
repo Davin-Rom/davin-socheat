@@ -7,6 +7,7 @@
 
     /usr/bin/python3 tools/make-messages.py          # ភ្ញៀវទាំងអស់ -> ឯកសារ .txt
     /usr/bin/python3 tools/make-messages.py 12       # ភ្ញៀវលេខ 12 តែម្នាក់ -> អេក្រង់
+    bash tools/send.sh 12                            # លេខ 12 -> ចម្លងចូល clipboard ភ្លាម
     /usr/bin/python3 tools/make-messages.py --en     # ជាភាសាអង់គ្លេស
 
 អត្ថបទសារកែក្នុង js/i18n.js ត្រង់ 'msg.invite'
@@ -84,7 +85,8 @@ def build(tpl, name, link, date, lang):
 def main():
     args = sys.argv[1:]
     lang = 'en' if '--en' in args else 'km'
-    args = [a for a in args if not a.startswith('--')]
+    copy = '--copy' in args or '-c' in args
+    args = [a for a in args if not a.startswith('-')]
     only = args[0] if args else None
 
     tpl  = strings(lang)
@@ -93,14 +95,25 @@ def main():
     rows = guests()
 
     def link_for(code):
-        return base + '?g=' + code + ('&lang=en' if lang == 'en' else '')
+        # ទំព័រ g/<កូដ>/ មានឈ្មោះភ្ញៀវក្នុងប្រអប់មើលជាមុន Telegram
+        return base + 'g/' + code + '/' + ('?lang=en' if lang == 'en' else '')
 
     if only:
         hit = [r for r in rows if r[0] == only]
         if not hit:
             sys.exit('រកមិនឃើញលេខកូដ ' + only)
         code, name = hit[0]
-        print(build(tpl, name, link_for(code), date, lang))
+        msg = build(tpl, name, link_for(code), date, lang)
+        if copy:
+            import subprocess
+            pb = subprocess.Popen(['pbcopy'], stdin=subprocess.PIPE)
+            pb.communicate(msg.encode('utf-8'))
+            print(msg)
+            print('\n' + '─' * 46)
+            print('📋 ចម្លងចូល clipboard រួច — ចុច ⌘V ក្នុង Telegram / Messenger')
+            print('   កូដ %s · %s' % (code, name))
+        else:
+            print(msg)
         return
 
     blocks = []

@@ -166,6 +166,18 @@ cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
 
 កុំផ្ញើតែតំណទទេ — ផ្ញើ**សារពេញលេញ**ដែលមានឈ្មោះភ្ញៀវ ថ្ងៃខែ ទីតាំង រួចតំណនៅកណ្ដាល។
 
+> ⚠️ **តំណមិនភ្ជាប់អត្ថបទមកជាមួយដោយខ្លួនឯងទេ** — បើបិទភ្ជាប់តែតំណ
+> Telegram បង្ហាញតែប្រអប់រូបមើលជាមុន គ្មានសារអញ្ជើញ។ ត្រូវចម្លង**អត្ថបទទាំងមូល**។
+
+### វិធីលឿនបំផុត — បញ្ជាមួយ រួចចុច ⌘V
+
+```bash
+cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
+bash tools/send.sh 2034
+```
+សារចូល clipboard ភ្លាម → បើក Telegram/Messenger → ចុច **⌘V** → Enter
+(ជាភាសាអង់គ្លេស៖ `bash tools/send.sh 2034 --en`)
+
 ### បង្កើតសារសម្រាប់ភ្ញៀវទាំងអស់
 ```bash
 cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
@@ -193,6 +205,7 @@ https://davin-rom.github.io/davin-socheat/?g=1
 | `tools/make-messages.py` | ភ្ញៀវទាំងអស់ → ឯកសារ .txt |
 | `tools/make-messages.py 12` | ភ្ញៀវលេខ 12 តែម្នាក់ → បង្ហាញលើអេក្រង់ |
 | `tools/make-messages.py --en` | ជាភាសាអង់គ្លេស (តំណមាន `&lang=en`) |
+| `bash tools/send.sh 12` | លេខ 12 → **ចម្លងចូល clipboard** ភ្លាម |
 
 ### កែអត្ថបទសារ
 ក្នុង `js/i18n.js` ត្រង់ `'msg.invite'` (មានទាំង `km` និង `en`)៖
