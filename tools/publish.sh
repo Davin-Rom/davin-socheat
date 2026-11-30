@@ -6,7 +6,6 @@ set -e
 cd "$(dirname "$0")/.."
 
 echo "① ផ្ទេរឈ្មោះភ្ញៀវចូល Excel និងបង្កើត guests.js ឡើងវិញ"
-/usr/bin/python3 tools/build-guests.py >/dev/null 2>&1 || true
 /usr/bin/python3 tools/sync-guests.py
 echo
 
