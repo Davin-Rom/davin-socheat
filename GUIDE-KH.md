@@ -77,17 +77,34 @@ python3 -m http.server 8080
 | `Guest-List-Davin-Socheat-2.xlsx` | 1001 ឡើង |
 | `Guest-List-Davin-Socheat-3.xlsx` | 2001 ឡើង |
 
-**ជំហាន**
+មានវិធី **ពីរ** — ជ្រើសយកមួយណាក៏បាន លទ្ធផលដូចគ្នា។
+
+### វិធី ក — កែក្នុង `js/guests.js` (លឿន ពេលកែច្រើនឈ្មោះ)
+1. បើក `js/guests.js` ក្នុង VS Code
+2. កែ**ឈ្មោះ**ក្នុងសញ្ញា `" "` ខាងស្ដាំ
+3. Save រួចរត់៖
+```bash
+cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
+/usr/bin/python3 tools/sync-guests.py
+```
+ពាក្យបញ្ជានេះ **ផ្ទេរការកែចូល Excel** រួចបង្កើត `guests.js` ឡើងវិញ។
+
+> 🔴 **កុំកែលេខកូដ** `"1"`, `"2"` … ខាងឆ្វេង — វាចងនឹងតំណដែលផ្ញើទៅភ្ញៀវរួចហើយ
+
+### វិធី ខ — កែក្នុង Excel
 1. បើកឯកសារ → វាយឈ្មោះក្នុងជួរឈរ **ឈ្មោះភ្ញៀវ** (B) តែប៉ុណ្ណោះ
 2. Save (⌘S) ហើយ **បិទឯកសារ**
-3. រត់ពាក្យបញ្ជា៖
+3. រត់៖
 ```bash
 cd /Users/soramitsukh/Documents/Playwright/WeddingMobile2
 /usr/bin/python3 tools/build-guests.py
 ```
-4. Push (មើលផ្នែក ៥)
 
 លេខកូដ និងតំណគណនាស្វ័យប្រវត្តិ — **កុំកែជួរឈរ A និង C**
+
+> ⚠️ បើបានកែ `guests.js` ដោយដៃ ហើយរត់ `build-guests.py` (មិនមែន `sync-guests.py`)
+> ការកែនោះនឹង**បាត់** ព្រោះ `build-guests.py` សរសេរពី Excel ទៅ `guests.js` តែម្ខាង។
+> ពេលសង្ស័យ — រត់ `sync-guests.py` ដែលសុវត្ថិភាពជាង។
 
 > 🔴 **ដកភ្ញៀវចេញ៖** លុបតែអត្ថបទក្នុងប្រអប់ឈ្មោះ (Delete)
 > **កុំលុបទាំងជួរ** (Delete Row) — វារំកិលលេខកូដភ្ញៀវខាងក្រោម ធ្វើឲ្យតំណដែលផ្ញើរួចចង្អុលខុសមនុស្ស

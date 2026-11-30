@@ -52,7 +52,8 @@ def main():
         sys.exit('គ្មានឈ្មោះភ្ញៀវ')
     body = json.dumps(guests, ensure_ascii=False, indent=2)
     with open(OUT, 'w', encoding='utf-8') as f:
-        f.write('/* បង្កើតដោយស្វ័យប្រវត្តិ — tools/build-guests.py · កុំកែដោយដៃ */\n')
+        f.write('/* ឈ្មោះភ្ញៀវ — កែឈ្មោះត្រង់នេះបាន រួចរត់ tools/sync-guests.py */\n')
+        f.write('/* ⚠️ កុំកែលេខកូដ "1", "2" … — វាចងនឹងតំណដែលផ្ញើទៅភ្ញៀវរួច */\n')
         f.write('window.GUESTS = ' + body + ';\n')
     print('សរសេរ %s — សរុប %d នាក់' % (OUT, len(guests)))
 
