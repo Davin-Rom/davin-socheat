@@ -76,7 +76,7 @@ def main():
     d_km = MM.wedding_date('km')
     d_en = MM.wedding_date('en')
     t_km = MM.strings('km')
-    time_km = u'ម៉ោង ៤:០០ រសៀល'
+    time_km = u'វេលាម៉ោង ៤:០០ ល្ងាច'
     time_en = u'4:00 PM'
 
     if os.path.isdir(GDIR):

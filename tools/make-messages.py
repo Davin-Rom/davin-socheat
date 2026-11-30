@@ -65,8 +65,9 @@ def wedding_date(lang):
     if lang == 'en':
         return '%s, %d %s %d' % (EN_DAYS[(dt.weekday() + 1) % 7], d, EN_MONTHS[m - 1], y)
     kh = lambda n: ''.join(KH_DIGITS[int(c)] for c in str(n))
-    return 'ថ្ងៃ%s ទី%s ខែ%s ឆ្នាំ%s' % (
-        KH_DAYS[(dt.weekday() + 1) % 7], kh(d), KH_MONTHS[m - 1], kh(y))
+    # ទម្រង់សារ៖ ថ្ងៃអាទិត្យទី០៣ ខែមករា ឆ្នាំ២០២៧
+    return 'ថ្ងៃ%sទី%s ខែ%s ឆ្នាំ%s' % (
+        KH_DAYS[(dt.weekday() + 1) % 7], kh('%02d' % d), KH_MONTHS[m - 1], kh(y))
 
 
 def base_url():

@@ -108,7 +108,7 @@ window.I18N = {
        \n = ការចុះបន្ទាត់ — កុំលុប */
     'msg.greet'        : 'សូមគោរពអញ្ជើញ',
     'msg.greetAll'     : 'សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ លោក លោកស្រី អ្នកនាងកញ្ញា',
-    'msg.invite'       : '{hello}\n\nយើងខ្ញុំ រុំ ដាវីន និង ស៊ិន សុជាតិ ព្រមទាំងមាតាបិតាទាំងសងខាង មានកិត្តិយសសូមគោរពអញ្ជើញលោកអ្នក ចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្ដី ជ័យមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ ដែលនឹងប្រព្រឹត្តទៅនៈ\n\n{date}\nវេលាម៉ោង ៤:០០ រសៀល (ពិធីពិសាភោជនាហារ)\nភូមិ ជ្រោយតាប៉ា ឃុំគគីរ ស្រុកកៀនស្វាយ ខេត្តកណ្ដាល\n\nសូមចុចតំណខាងក្រោម ដើម្បីមើលលិខិតអញ្ជើញ កម្មវិធី និងផែនទីទីតាំងៈ\n{link}\n\nវត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោកអ្នក គឺជាកិត្តិយស និងជាសិរីមង្គលសម្រាប់គ្រួសារយើងខ្ញុំ។\n\nសូមអរគុណ និងសូមគោរពរាប់អានដោយក្ដីសោមនស្សរីករាយ 🙏\n\nដោយក្ដីគោរពដ៏ខ្ពង់ខ្ពស់\nដាវីន និង សុជាតិ',
+    'msg.invite'       : '{hello}\n\nយើងខ្ញុំ រុំ ដាវីន និង ស៊ិន សុជាតិ ព្រមទាំងមាតាបិតាទាំងសងខាង មានកិត្តិយសសូមគោរពអញ្ជើញ លោកអ្នក ចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ ដែលនឹងប្រព្រឹត្តទៅនៅ៖\n\n{date}\nវេលាម៉ោង ៤:០០ ល្ងាច\n\nសូមចុចតំណខាងក្រោម ដើម្បីមើលលិខិតអញ្ជើញ កម្មវិធី និងផែនទីទីតាំង៖\n{link}\n\nវត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោកអ្នក គឺជាកិត្តិយស និងជាសិរីមង្គលសម្រាប់គ្រួសារយើងខ្ញុំ។\n\nសូមអរគុណ និងសូមគោរពរាប់អានដោយក្ដីសោមនស្សរីករាយ 🙏\n\nដោយក្ដីគោរពដ៏ខ្ពង់ខ្ពស់\nដាវីន និង សុជាតិ',
     'cal.title'        : 'មង្គលការ រុំ ដាវីន & ស៊ិន សុជាតិ',
     'cal.contact'      : 'ទំនាក់ទំនង៖ '
   },
@@ -214,7 +214,7 @@ window.I18N = {
     /* ---- Telegram / Messenger message ---- */
     'msg.greet'        : 'Respectfully inviting',
     'msg.greetAll'     : 'Respectfully inviting Excellencies, Ladies and Gentlemen',
-    'msg.invite'       : '{hello}\n\nWe, Rom Davin and Sin Socheat, together with our parents on both sides, have the honour to respectfully invite you to join us as our honoured guest and to bestow your blessings of happiness and prosperity upon our wedding ceremony, which will be held on:\n\n{date}\n4:00 PM (Reception Dinner)\nChroy Ta Pa Village, Kokir Commune, Kien Svay District, Kandal Province\n\nPlease tap the link below to view the invitation, the programme and the map:\n{link}\n\nYour honoured presence would be a great blessing for our families.\n\nWith our sincere thanks and deepest respect 🙏\n\nWith highest regards,\nDavin and Socheat',
+    'msg.invite'       : '{hello}\n\nWe, Rom Davin and Sin Socheat, together with our parents on both sides, have the honour to respectfully invite you to preside over and join us as our honoured guest, and to bestow your blessings of happiness and prosperity upon our wedding ceremony, which will be held on:\n\n{date}\n4:00 PM\n\nPlease tap the link below to view the invitation, the programme and the map:\n{link}\n\nYour honoured presence would be a great blessing for our families.\n\nWith our sincere thanks and deepest respect 🙏\n\nWith highest regards,\nDavin and Socheat',
     'cal.title'        : 'Wedding of Rom Davin & Sin Socheat',
     'cal.contact'      : 'Contact: '
   }

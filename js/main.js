@@ -254,11 +254,21 @@
   /* ------------------- ចែករំលែក / share -------------------
      សារពេញលេញសម្រាប់ Telegram / Messenger (មិនមែនតែតំណ)
      ------------------------------------------------------- */
+  /** ទម្រង់ថ្ងៃខែសម្រាប់សារ — km: 'ថ្ងៃអាទិត្យទី០៣ ខែមករា ឆ្នាំ២០២៧' */
+  function formatDateMsg(dt) {
+    if (!dt) return '';
+    if (LANG === 'en') return formatDate(dt);
+    return 'ថ្ងៃ' + KH_DAYS[dt.getDay()] +
+           'ទី' + toKhDigits(pad2(dt.getDate())) +
+           ' ខែ' + KH_MONTHS[dt.getMonth()] +
+           ' ឆ្នាំ' + toKhDigits(dt.getFullYear());
+  }
+
   function buildMessage(guestName, link) {
     const hello = guestName ? (t('msg.greet') + ' ' + guestName) : t('msg.greetAll');
     return t('msg.invite')
       .split('{hello}').join(hello)
-      .split('{date}').join(ready ? formatDate(ceremony) : '')
+      .split('{date}').join(ready ? formatDateMsg(ceremony) : '')
       .split('{link}').join(link);
   }
   window.buildInviteMessage = buildMessage;   // សម្រាប់ tools/make-messages.py ធ្វើតេស្ត
