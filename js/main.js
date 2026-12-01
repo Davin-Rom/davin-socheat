@@ -268,6 +268,7 @@
   if (openBtn) {
     /* ដោះសោចម្រៀងតាំងពីម្រាមដៃប៉ះ (មុនពេល click) — ចាំបាច់លើ iPhone */
     const unlock = () => {
+      if (!CONFIG.autoPlayMusic) return;          // ភ្ញៀវចុចដោយខ្លួនឯង -> មិនបាច់ដោះសោ
       if (!bgm || !musicOk || musicOn || musicWanted) return;
       try {
         bgm.volume = 0;
