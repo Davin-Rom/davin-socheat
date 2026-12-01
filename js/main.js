@@ -176,15 +176,24 @@
   /* ភ្ញៀវបិទចម្រៀងដោយខ្លួនឯង -> កុំបើកវិញដោយស្វ័យប្រវត្តិ */
   let userPaused = false;
   let armed = false;
+  let musicWanted = false;   // បានស្នើឲ្យលេងហើយ (កុំឲ្យការដោះសោបិទវិញ)
 
   /** សាកលេងចម្រៀង — បើ browser ទប់ស្កាត់ រង់ចាំការប៉ះលើកក្រោយ */
   function startMusic() {
     if (!bgm || !musicOk || !CONFIG.autoPlayMusic || userPaused) { setBtn(false); return; }
+    musicWanted = true;
     try { bgm.volume = 0; } catch (e) {}
     const p = bgm.play();
     if (p && p.then) {
       p.then(() => { setBtn(true); fadeIn(); })
-       .catch(() => { setBtn(false); armFirstGesture(); });   // ត្រូវបានទប់ស្កាត់
+       .catch(() => {
+         // ព្យាយាមម្ដងទៀតភ្លាម រួចទើបរង់ចាំការប៉ះលើកក្រោយ
+         const again = bgm.play();
+         if (again && again.then) {
+           again.then(() => { setBtn(true); fadeIn(); })
+                .catch(() => { setBtn(false); armFirstGesture(); });
+         } else { setBtn(false); armFirstGesture(); }
+       });
     } else {
       setBtn(true); fadeIn();
     }
@@ -239,19 +248,44 @@
 
   function openInvitation() {
     if (!cover || cover.classList.contains('open')) return;
+
+    /* ⚠️ ចម្រៀងត្រូវចាប់ផ្ដើម "មុនគេ" ក្នុងការចុច
+       browser អនុញ្ញាតចម្រៀងតែពេលវាកើតភ្លាមៗពីដៃភ្ញៀវ */
+    startMusic();
+
     cover.classList.add('open');
     document.body.classList.remove('locked');
     main.setAttribute('aria-hidden', 'false');
     main.classList.add('show');
     if (musicBtn && musicOk) musicBtn.hidden = false;
-    startMusic();
     setTimeout(() => { if (!musicOn && musicOk) showMusicBtn(); }, 900);
     makePetals();
     setTimeout(() => { window.scrollTo({ top: 0 }); revealNow(); }, 60);
     setTimeout(() => { cover.style.display = 'none'; }, 1200);
   }
+
   const openBtn = $('#openBtn');
-  if (openBtn) openBtn.addEventListener('click', openInvitation);
+  if (openBtn) {
+    /* ដោះសោចម្រៀងតាំងពីម្រាមដៃប៉ះ (មុនពេល click) — ចាំបាច់លើ iPhone */
+    const unlock = () => {
+      if (!bgm || !musicOk || musicOn || musicWanted) return;
+      try {
+        bgm.volume = 0;
+        const pr = bgm.play();
+        if (pr && pr.then) {
+          pr.then(() => {
+            // បើភ្ញៀវបានចុចបើកធៀបរួចហើយ ទុកឲ្យវាលេងបន្ត
+            if (musicWanted || musicOn) { setBtn(true); fadeIn(); return; }
+            bgm.pause();
+            try { bgm.currentTime = 0; } catch (e) {}
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    };
+    openBtn.addEventListener('pointerdown', unlock, { once: true });
+    openBtn.addEventListener('touchstart', unlock, { once: true, passive: true });
+    openBtn.addEventListener('click', openInvitation);
+  }
 
   /* ------------------- រាប់ថយក្រោយ / countdown ------------------- */
   const cdEls = { d: $('#cdD'), h: $('#cdH'), m: $('#cdM'), s: $('#cdS') };
