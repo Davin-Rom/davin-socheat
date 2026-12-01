@@ -172,16 +172,41 @@
       if (v >= 0.55) clearInterval(fade);
     }, 120);
   }
+
+  /* ភ្ញៀវបិទចម្រៀងដោយខ្លួនឯង -> កុំបើកវិញដោយស្វ័យប្រវត្តិ */
+  let userPaused = false;
+  let armed = false;
+
+  /** សាកលេងចម្រៀង — បើ browser ទប់ស្កាត់ រង់ចាំការប៉ះលើកក្រោយ */
   function startMusic() {
-    if (!bgm || !musicOk || !CONFIG.autoPlayMusic) { setBtn(false); return; }
-    bgm.volume = 0;
+    if (!bgm || !musicOk || !CONFIG.autoPlayMusic || userPaused) { setBtn(false); return; }
+    try { bgm.volume = 0; } catch (e) {}
     const p = bgm.play();
     if (p && p.then) {
-      p.then(() => { setBtn(true); fadeIn(); }).catch(() => setBtn(false));
+      p.then(() => { setBtn(true); fadeIn(); })
+       .catch(() => { setBtn(false); armFirstGesture(); });   // ត្រូវបានទប់ស្កាត់
     } else {
       setBtn(true); fadeIn();
     }
   }
+
+  /** បើ browser ទប់ស្កាត់ — ប៉ះ/រំកិល/ចុចកន្លែងណាក៏បាន ចម្រៀងនឹងចាប់ផ្ដើម */
+  function armFirstGesture() {
+    if (armed) return;
+    armed = true;
+    const go = (ev) => {
+      // កុំជាន់ជាមួយការចុចប៊ូតុងចម្រៀងផ្ទាល់
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#musicBtn')) return;
+      if (userPaused || musicOn || !musicOk) return;
+      try { bgm.volume = 0; } catch (e) {}
+      const pr = bgm.play();
+      if (pr && pr.then) pr.then(() => { setBtn(true); fadeIn(); }).catch(() => {});
+      else { setBtn(true); fadeIn(); }
+    };
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(e =>
+      document.addEventListener(e, go, { once: true, passive: true }));
+  }
+
   function setBtn(on) {
     musicOn = on;
     if (!musicBtn) return;
@@ -189,12 +214,15 @@
     musicBtn.classList.toggle('muted', !on);
     if (on) { musicBtn.classList.remove('hint'); clearTimeout(hintTimer); }
   }
+
   if (musicBtn) {
     musicBtn.addEventListener('click', () => {
       if (!bgm) return;
       musicBtn.classList.remove('hint');
-      if (musicOn) { bgm.pause(); setBtn(false); toast(t('msg.musicOff')); }
-      else {
+      if (musicOn) {
+        bgm.pause(); userPaused = true; setBtn(false); toast(t('msg.musicOff'));
+      } else {
+        userPaused = false;
         try { bgm.volume = 0.55; } catch (e) {}
         const pr = bgm.play();
         if (pr && pr.then) {
