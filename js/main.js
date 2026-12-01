@@ -142,9 +142,8 @@
   // ដាក់ឯកសារចម្រៀងតាម config.js (ប្ដូរឈ្មោះឯកសារនៅទីនោះមួយកន្លែង)
   if (bgm && CONFIG.music) {
     bgm.src = CONFIG.music;
-    // ឃើញឯកសារចម្រៀង -> បង្ហាញប៊ូតុងភ្លាម (ទោះនៅលើគម្របក៏ដោយ)
-    bgm.addEventListener('loadedmetadata', showMusicBtn, { once: true });
-    bgm.addEventListener('canplay', showMusicBtn, { once: true });
+    // បង្ហាញប៊ូតុងភ្លាម — កុំរង់ចាំចម្រៀងផ្ទុក (ឯកសារធំ + អ៊ីនធឺណិតយឺត)
+    showMusicBtn();
     bgm.addEventListener('error', () => {
       musicOk = false;
       if (musicBtn) musicBtn.hidden = true;   // គ្មានចម្រៀង -> លាក់ប៊ូតុង
@@ -153,7 +152,7 @@
   }
 
   /** បង្ហាញប៊ូតុងចម្រៀង + រំកិលដើម្បីឲ្យភ្ញៀវដឹងថាចុចបាន */
-  let hintTimer;
+  var hintTimer;
   function showMusicBtn() {
     if (!musicBtn || !musicOk || musicBtn.hidden === false) return;
     musicBtn.hidden = false;
