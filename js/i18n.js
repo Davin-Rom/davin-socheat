@@ -100,6 +100,8 @@ window.I18N = {
     'aria.lang'        : 'ប្ដូរភាសា',
     'msg.copied'       : 'បានចម្លងសារអញ្ជើញហើយ',
     'msg.noSong'       : 'រកមិនឃើញឯកសារចម្រៀង assets/audio/song.mp3',
+    'msg.musicOn'      : 'បើកចម្រៀង ♪',
+    'msg.musicOff'     : 'បិទចម្រៀង',
     'msg.noDate'       : 'សូមបញ្ចូលកាលបរិច្ឆេទជាមុនសិន',
     'share.title'      : 'មង្គលការ រុំ ដាវីន & ស៊ិន សុជាតិ',
 
@@ -208,6 +210,8 @@ window.I18N = {
     'aria.lang'        : 'Change language',
     'msg.copied'       : 'Invitation message copied',
     'msg.noSong'       : 'Song file not found: assets/audio/song.mp3',
+    'msg.musicOn'      : 'Music on ♪',
+    'msg.musicOff'     : 'Music off',
     'msg.noDate'       : 'Please set the date first',
     'share.title'      : 'Wedding of Rom Davin & Sin Socheat',
 

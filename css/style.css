@@ -279,7 +279,7 @@ body::before{
 
 /* ---------- MUSIC ---------- */
 .music-btn{
-  position:fixed;right:14px;bottom:18px;z-index:60;
+  position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;
   width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,196,176,.6);
   background:linear-gradient(135deg,#C4808C,var(--maroon));
   color:var(--gold-light);cursor:pointer;padding:12px;
@@ -703,4 +703,26 @@ body[data-lang="en"] .photo-fallback b{font-family:'Moul','Kantumruy Pro',serif}
 @media (max-width:360px){
   body[data-lang="en"] .cover-title{font-size:1.5rem}
   body[data-lang="en"] .kh-name{font-size:1.3rem}
+}
+
+
+/* ---------- ចំណាំចម្រៀង / music button attention pulse ---------- */
+/* ពេលនៅមិនទាន់លេង — បង្ហាញច្បាស់ ហើយរំកិលឡើងបន្តិច */
+.music-btn.hint{
+  opacity:1;
+  bottom:calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 8px 24px rgba(120,60,70,.42);
+}
+.music-btn.hint::before{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(233,196,176,.85);
+  animation:mpulse 1.9s ease-out infinite;pointer-events:none;
+}
+@keyframes mpulse{
+  0%  {transform:scale(.92);opacity:.95}
+  70% {transform:scale(1.45);opacity:0}
+  100%{transform:scale(1.45);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .music-btn.hint::before{animation:none;opacity:.6}
 }

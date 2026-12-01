@@ -142,11 +142,27 @@
   // ដាក់ឯកសារចម្រៀងតាម config.js (ប្ដូរឈ្មោះឯកសារនៅទីនោះមួយកន្លែង)
   if (bgm && CONFIG.music) {
     bgm.src = CONFIG.music;
+    // ឃើញឯកសារចម្រៀង -> បង្ហាញប៊ូតុងភ្លាម (ទោះនៅលើគម្របក៏ដោយ)
+    bgm.addEventListener('loadedmetadata', showMusicBtn, { once: true });
+    bgm.addEventListener('canplay', showMusicBtn, { once: true });
     bgm.addEventListener('error', () => {
       musicOk = false;
       if (musicBtn) musicBtn.hidden = true;   // គ្មានចម្រៀង -> លាក់ប៊ូតុង
       console.warn('[wedding] រកមិនឃើញឯកសារចម្រៀង: ' + CONFIG.music);
     });
+  }
+
+  /** បង្ហាញប៊ូតុងចម្រៀង + រំកិលដើម្បីឲ្យភ្ញៀវដឹងថាចុចបាន */
+  let hintTimer;
+  function showMusicBtn() {
+    if (!musicBtn || !musicOk || musicBtn.hidden === false) return;
+    musicBtn.hidden = false;
+    setBtn(false);
+    if (!musicOn) {
+      musicBtn.classList.add('hint');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => musicBtn.classList.remove('hint'), 9000);
+    }
   }
 
   function fadeIn() {
@@ -172,16 +188,20 @@
     if (!musicBtn) return;
     musicBtn.classList.toggle('playing', on);
     musicBtn.classList.toggle('muted', !on);
+    if (on) { musicBtn.classList.remove('hint'); clearTimeout(hintTimer); }
   }
   if (musicBtn) {
     musicBtn.addEventListener('click', () => {
       if (!bgm) return;
-      if (musicOn) { bgm.pause(); setBtn(false); }
+      musicBtn.classList.remove('hint');
+      if (musicOn) { bgm.pause(); setBtn(false); toast(t('msg.musicOff')); }
       else {
-        bgm.volume = 0.55;
+        try { bgm.volume = 0.55; } catch (e) {}
         const pr = bgm.play();
-        if (pr && pr.then) pr.then(() => setBtn(true)).catch(() => toast(t('msg.noSong')));
-        else setBtn(true);
+        if (pr && pr.then) {
+          pr.then(() => { setBtn(true); toast(t('msg.musicOn')); })
+            .catch(() => toast(t('msg.noSong')));
+        } else { setBtn(true); }
       }
     });
   }
@@ -198,6 +218,7 @@
     main.classList.add('show');
     if (musicBtn && musicOk) musicBtn.hidden = false;
     startMusic();
+    setTimeout(() => { if (!musicOn && musicOk) showMusicBtn(); }, 900);
     makePetals();
     setTimeout(() => { window.scrollTo({ top: 0 }); revealNow(); }, 60);
     setTimeout(() => { cover.style.display = 'none'; }, 1200);
