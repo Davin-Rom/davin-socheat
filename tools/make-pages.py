@@ -72,7 +72,7 @@ a{{color:#A85F6B;font-size:1rem;line-height:2}}
 def main():
     rows = MM.guests()
     base = MM.base_url().rstrip('/') + '/'
-    img  = base + 'assets/images/share-v2.jpg'
+    img  = base + 'assets/images/share-v3.jpg'
     d_km = MM.wedding_date('km')
     d_en = MM.wedding_date('en')
     t_km = MM.strings('km')
