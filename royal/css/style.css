@@ -794,25 +794,99 @@ body:is([data-theme="olive"],[data-theme="cherry"])
 body:is([data-theme="olive"],[data-theme="cherry"]) .cover-hint{color:var(--gold-soft);opacity:.7}
 body:is([data-theme="olive"],[data-theme="cherry"]) .cover::before{opacity:.16}
 
-/* ---------- ផ្ទាំងពណ៌ផ្ទុយគ្នា OLIVE ⇄ CHERRY (ដូចរូប ADNAA) ---------- */
-/* ស្បែក Cherry -> ផ្ទាំងរាប់ថយក្រោយ និង footer ជាពណ៌អូលីវ */
+/* ---------- ផ្ទាំងរាប់ថយក្រោយ & footer — CHERRY / OLIVE ----------
+   មុននេះប្រើពណ៌ផ្ទុយគ្នា (cherry->អូលីវ, olive->ទំពាំងបាយជូរ) ដែលមើលទៅកខ្វក់
+   ឥឡូវជាកាតជ្រុងមូលអណ្ដែត ពណ៌ជម្រាលនៃស្បែកខ្លួនឯង + ស៊ុមមាសស្តើង */
+body:is([data-theme="cherry"],[data-theme="olive"]) :is(.countdown-sec,.footer){
+  position:relative;
+  margin:24px 14px;
+  border-radius:26px;
+  color:var(--gold-soft);
+  box-shadow:
+    0 22px 46px rgba(0,0,0,.38),
+    inset 0 0 0 1px rgba(233,213,166,.32),
+    inset 0 1px 0 rgba(255,243,214,.18);
+}
+/* ស្បែក Cherry — ទំពាំងបាយជូរជ្រៅ */
 body[data-theme="cherry"] :is(.countdown-sec,.footer){
-  background:#363509;                       /* អូលីវពីរូបផ្ទាល់ */
-  color:var(--gold-soft);
+  background:
+    radial-gradient(118% 84% at 50% -8%, rgba(255,214,170,.18), rgba(255,214,170,0) 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(255,214,170,.09), rgba(255,214,170,0) 58%),
+    linear-gradient(168deg,#8E1B2E 0%,#6D1222 36%,#4C0A17 70%,#330510 100%);
 }
-body[data-theme="cherry"] .cd-box{
-  background:rgba(201,160,95,.10);
-  border-color:rgba(232,213,166,.42);
-}
-/* ស្បែក Olive -> ផ្ទាំងរាប់ថយក្រោយ និង footer ជាពណ៌ទំពាំងបាយជូរ */
+/* ស្បែក Olive — បៃតងអូលីវជ្រៅ */
 body[data-theme="olive"] :is(.countdown-sec,.footer){
-  background:#32020E;                       /* ទំពាំងបាយជូរពីរូបផ្ទាល់ */
+  background:
+    radial-gradient(118% 84% at 50% -8%, rgba(255,237,180,.17), rgba(255,237,180,0) 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(255,237,180,.08), rgba(255,237,180,0) 58%),
+    linear-gradient(168deg,#6B6D28 0%,#52541D 36%,#3B3C11 70%,#272806 100%);
+}
+/* ប្រអប់លេខ — មានជម្រាល ស៊ុមមាស និងស្រមោល */
+body:is([data-theme="cherry"],[data-theme="olive"]) .cd-box{
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,243,214,.14),rgba(255,243,214,.045));
+  border:1px solid rgba(233,213,166,.45);
+  box-shadow:0 6px 16px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,245,222,.20);
+}
+body:is([data-theme="cherry"],[data-theme="olive"]) .cd-box b{
+  color:#FFF7E6;text-shadow:0 2px 10px rgba(0,0,0,.38);
+}
+body:is([data-theme="cherry"],[data-theme="olive"]) .cd-box i{
+  color:var(--gold-light);opacity:.95;letter-spacing:0;
+}
+/* ចំណងជើង + បន្ទាត់មាសខ្លីខាងក្រោម */
+body:is([data-theme="cherry"],[data-theme="olive"]) .countdown-sec .sec-title{
+  color:var(--gold-light);
+  text-shadow:0 2px 12px rgba(0,0,0,.42);
+}
+body:is([data-theme="cherry"],[data-theme="olive"]) .countdown-sec .sec-title::after{
+  content:"";display:block;width:76px;height:1px;margin:10px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+  opacity:.75;
+}
+body:is([data-theme="cherry"],[data-theme="olive"]) .cd-note{
+  color:var(--gold-light);opacity:.82;
+}
+
+/* ស្បែកផ្កាកុលាប (ដើម) — ដូចគ្នា ប៉ុន្តែពណ៌ផ្កាកុលាបជ្រៅ */
+body:not([data-theme]) :is(.countdown-sec,.footer),
+body[data-theme="rose"] :is(.countdown-sec,.footer){
+  position:relative;
+  margin:24px 14px;
+  border-radius:26px;
   color:var(--gold-soft);
+  background:
+    radial-gradient(118% 84% at 50% -8%, rgba(255,232,220,.20), rgba(255,232,220,0) 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(255,232,220,.10), rgba(255,232,220,0) 58%),
+    linear-gradient(168deg,#B06A78 0%,#96505F 36%,#7B3D4C 70%,#653040 100%);
+  box-shadow:
+    0 22px 46px rgba(84,32,44,.30),
+    inset 0 0 0 1px rgba(246,223,212,.38),
+    inset 0 1px 0 rgba(255,245,238,.22);
 }
-body[data-theme="olive"] .cd-box{
-  background:rgba(201,160,95,.10);
-  border-color:rgba(232,213,166,.42);
+body:not([data-theme]) .cd-box,
+body[data-theme="rose"] .cd-box{
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,243,236,.16),rgba(255,243,236,.05));
+  border:1px solid rgba(246,223,212,.48);
+  box-shadow:0 6px 16px rgba(60,22,32,.22), inset 0 1px 0 rgba(255,248,243,.22);
 }
+body:not([data-theme]) .cd-box b,
+body[data-theme="rose"] .cd-box b{color:#FFF6F1;text-shadow:0 2px 10px rgba(60,22,32,.34)}
+body:not([data-theme]) .cd-box i,
+body[data-theme="rose"] .cd-box i{color:var(--gold-light);opacity:.95}
+body:not([data-theme]) .countdown-sec .sec-title,
+body[data-theme="rose"] .countdown-sec .sec-title{
+  color:var(--gold-light);text-shadow:0 2px 12px rgba(60,22,32,.40);
+}
+body:not([data-theme]) .countdown-sec .sec-title::after,
+body[data-theme="rose"] .countdown-sec .sec-title::after{
+  content:"";display:block;width:76px;height:1px;margin:10px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+  opacity:.8;
+}
+body:not([data-theme]) .cd-note,
+body[data-theme="rose"] .cd-note{color:var(--gold-light);opacity:.85}
 
 /* ---------- និមិត្តសញ្ញា «ដ & ស» ក្នុងរង្វង់ ---------- */
 body:is([data-theme="olive"],[data-theme="cherry"]) .photo-ring{
