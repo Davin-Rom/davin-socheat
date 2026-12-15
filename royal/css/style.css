@@ -1,0 +1,1426 @@
+/* =========================================================
+   មង្គលការ រុំ ដាវីន & សុិន សុជាតិ — Mobile Wedding Invitation
+   ========================================================= */
+:root{   /* ស្បែក ១ — ផ្កាកុលាប (ដើម) */
+  --maroon:#A85F6B;
+  --maroon-deep:#7E434E;
+  --maroon-light:#C4808C;
+  --maroon-mid:#8A4A57;
+  --maroon-dark:#703B46;
+  --maroon-pale:#C9879A;
+  --ink-muted:#8A6670;
+  --ink-faint:#A2838C;
+  --accent:#A8697F;
+  --gold:#C08B77;
+  --gold-deep:#B07D68;
+  --gold-dark:#A9705C;
+  --gold-light:#E9C4B0;
+  --gold-metal:#C9A05F;
+  --gold-soft:#F6DFD4;
+  --plate-text:#F7E6C8;
+  --orn-spray:url("../assets/images/spray.svg");
+  --orn-sprig:url("../assets/images/sprig.svg");
+  --orn-khmer-pattern:url("../assets/images/khmer-pattern.svg");
+  --orn-kbach-corner:url("../assets/images/kbach-corner.svg");
+  --orn-kbach-scroll:url("../assets/images/kbach-scroll.svg");
+  --card:#FFFFFF;
+  --cream:#FFF8F4;
+  --cream-2:#FAEBE3;
+  --ink:#4A3238;
+  --ink-soft:#7B5A5F;
+  --tint-a1:#FBE3D8;
+  --tint-a2:#F2CDBC;
+  --tint-b1:#F9D5D9;
+  --tint-b2:#E9A7AE;
+  --bg-1:#FDEFF5;
+  --bg-2:#F8DCE8;
+  --bg-3:#FCEAF2;
+  --bg-4:#F6D4E3;
+  --bg-5:#F7D9E6;
+  --bg-6:#F1C4D8;
+  --gold-rgb:192,139,119;
+  --maroon-rgb:150,84,95;
+  --shadow-rgb:150,100,105;
+  --shadow:0 10px 30px rgba(var(--shadow-rgb),.18);
+  --font-kh-title:'Moul', 'Kantumruy Pro', serif;
+  --font-kh:'Kantumruy Pro', 'Khmer OS', sans-serif;
+  --font-script:'Great Vibes', cursive;
+  --font-en:'Cormorant Garamond', serif;
+}
+
+/* ស្បែកពណ៌ — ប្ដូរ data-theme លើ <body> */
+body[data-theme="cherry"]{   /* ស្បែក ២ — ទំពាំងបាយជូរ CHERRY (ADNAA 2026) */
+  --maroon:#8E1B2E;          /* ផ្ទៃពណ៌ចាស់ — រាប់ថយក្រោយ · footer · ប៊ូតុង */
+  --maroon-deep:#3B0B07;
+  --maroon-light:#A8253A;
+  --maroon-mid:#70121F;
+  --maroon-dark:#2A0309;
+  --maroon-pale:#C05A6A;
+  --ink-muted:#7A4A50;
+  --ink-faint:#9B7278;
+  --accent:#C9A05F;
+  --gold:#C9A05F;
+  --gold-deep:#A8803A;
+  --gold-dark:#8F6A2C;
+  --gold-light:#E8D5A6;
+  --gold-metal:#C9A05F;
+  --gold-soft:#F3E6C9;
+  --plate-text:#F7E9C8;
+  --orn-spray:url("../assets/images/spray-cherry.svg");
+  --orn-sprig:url("../assets/images/sprig-cherry.svg");
+  --orn-khmer-pattern:url("../assets/images/khmer-pattern-cherry.svg");
+  --orn-kbach-corner:url("../assets/images/kbach-corner-cherry.svg");
+  --orn-kbach-scroll:url("../assets/images/kbach-scroll-cherry.svg");
+  --card:#FDF7EC;            /* កាតក្រដាសក្រែម */
+  --cream:#32020E;           /* ⬅ ផ្ទៃខាងក្រោយ — យកពីរូបផ្ទាល់ */
+  --cream-2:#43101C;
+  --ink:#3A1118;             /* អក្សរលើកាតក្រដាស */
+  --ink-soft:#6B3A42;
+  --tint-a1:#5A1420;
+  --tint-a2:#3B0B07;
+  --tint-b1:#6E1A26;
+  --tint-b2:#450D16;
+  --bg-1:#3A0812;
+  --bg-2:#250109;
+  --bg-3:#4A1420;
+  --bg-4:#1E0007;
+  --bg-5:#3B0A14;
+  --bg-6:#2A0209;
+  --gold-rgb:201,160,95;
+  --maroon-rgb:142,27,46;
+  --shadow-rgb:10,0,4;
+  --page-rgb:50,2,14;
+}
+
+body[data-theme="olive"]{   /* ស្បែក ៣ — បៃតងអូលីវ OLIVE (ADNAA 2026) */
+  --maroon:#565820;          /* ផ្ទៃពណ៌ចាស់ — រាប់ថយក្រោយ · footer · ប៊ូតុង */
+  --maroon-deep:#2F290F;
+  --maroon-light:#7C734A;
+  --maroon-mid:#4F4925;
+  --maroon-dark:#242206;
+  --maroon-pale:#9A9263;
+  --ink-muted:#5E5B2E;
+  --ink-faint:#86835A;
+  --accent:#C9A05F;
+  --gold:#C9A05F;
+  --gold-deep:#A8803A;
+  --gold-dark:#8F6A2C;
+  --gold-light:#E8D5A6;
+  --gold-metal:#C9A05F;
+  --gold-soft:#F3E6C9;
+  --plate-text:#F4EBD0;
+  --orn-spray:url("../assets/images/spray-olive.svg");
+  --orn-sprig:url("../assets/images/sprig-olive.svg");
+  --orn-khmer-pattern:url("../assets/images/khmer-pattern-olive.svg");
+  --orn-kbach-corner:url("../assets/images/kbach-corner-olive.svg");
+  --orn-kbach-scroll:url("../assets/images/kbach-scroll-olive.svg");
+  --card:#FAF8EC;            /* កាតក្រដាសក្រែម */
+  --cream:#363509;           /* ⬅ ផ្ទៃខាងក្រោយ — យកពីរូបផ្ទាល់ */
+  --cream-2:#454413;
+  --ink:#2F2D10;             /* អក្សរលើកាតក្រដាស */
+  --ink-soft:#5E5B2E;
+  --tint-a1:#4F4925;
+  --tint-a2:#2F290F;
+  --tint-b1:#5E5A2C;
+  --tint-b2:#3A3612;
+  --bg-1:#3D3C0D;
+  --bg-2:#2A2906;
+  --bg-3:#4A4918;
+  --bg-4:#232204;
+  --bg-5:#403F10;
+  --bg-6:#2E2D07;
+  --gold-rgb:201,160,95;
+  --maroon-rgb:86,88,32;
+  --shadow-rgb:8,8,0;
+  --page-rgb:54,53,9;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-kh);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.9;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100vh}
+img{max-width:100%;display:block}
+svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- ក្រណាត់ផ្ទៃខាងក្រោយ / paper texture ---------- */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(var(--gold-rgb),.10), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(var(--maroon-rgb),.08), transparent 45%);
+}
+
+/* =========================================================
+   COVER
+   ========================================================= */
+.cover{
+  position:fixed;inset:0;z-index:100;
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--maroon-light) 0%, var(--maroon) 45%, var(--maroon-deep) 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;
+  transition:opacity .9s ease, transform 1.1s cubic-bezier(.5,0,.2,1);
+}
+.cover.open{opacity:0;transform:scale(1.12);pointer-events:none}
+.cover-inner{width:100%;max-width:420px}
+.frame{
+  position:relative;
+  border:1px solid rgba(233,196,176,.55);
+  padding:34px 20px;
+  background:rgba(0,0,0,.14);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.35);
+}
+.frame::after{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(233,196,176,.28);
+  pointer-events:none;
+}
+.corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold-light);opacity:.9}
+.corner.tl{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.corner.tr{top:-1px;right:-1px;border-left:0;border-bottom:0}
+.corner.bl{bottom:-1px;left:-1px;border-right:0;border-top:0}
+.corner.br{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+.cover-content{position:relative;text-align:center;color:var(--gold-soft)}
+.cover-content > *{animation:fadeUp .9s both}
+.cover-content > *:nth-child(2){animation-delay:.1s}
+.cover-content > *:nth-child(3){animation-delay:.2s}
+.cover-content > *:nth-child(4){animation-delay:.3s}
+.cover-content > *:nth-child(5){animation-delay:.4s}
+.cover-content > *:nth-child(6){animation-delay:.5s}
+.cover-content > *:nth-child(7){animation-delay:.6s}
+.cover-content > *:nth-child(8){animation-delay:.7s}
+.cover-content > *:nth-child(9){animation-delay:.8s}
+
+.motif.top{width:62px;margin:0 auto 14px;opacity:.85}
+.cover-kh-sub{font-family:var(--font-kh);font-size:.95rem;letter-spacing:0;color:var(--gold-light)}
+.cover-title{
+  font-family:var(--font-kh-title);font-size:1.62rem;line-height:2.1;
+  color:var(--card);text-shadow:0 2px 18px rgba(233,196,176,.45);margin-top:2px;
+}
+.cover-names{margin:16px 0 6px}
+.kh-name{
+  font-family:var(--font-kh-title);font-size:1.5rem;line-height:2.2;color:var(--gold-light);
+  text-shadow:0 2px 16px rgba(0,0,0,.4);
+}
+.amp{font-family:var(--font-script);font-size:2rem;color:var(--card);line-height:1.1;margin:2px 0}
+.cover-date{font-size:1rem;color:var(--card);letter-spacing:0;margin-top:4px}
+.cover-to{margin-top:16px;font-size:.9rem;color:var(--gold-soft);opacity:.9}
+.cover-guest{font-size:1.05rem;color:var(--card);min-height:0;font-weight:600}
+.cover-guest:not(:empty){margin-top:2px;min-height:1.9em}
+
+.btn-open{
+  margin-top:20px;
+  font-family:var(--font-kh);font-size:1rem;font-weight:600;
+  padding:13px 34px;border:0;border-radius:100px;cursor:pointer;
+  color:var(--maroon-deep);
+  background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+  box-shadow:0 8px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.5);
+  animation:fadeUp .9s .8s both, pulse 2.6s 2s ease-in-out infinite;
+}
+.btn-open:active{transform:scale(.96)}
+.cover-hint{margin-top:12px;font-size:.78rem;opacity:.65;letter-spacing:0}
+
+@keyframes pulse{0%,100%{box-shadow:0 8px 26px rgba(0,0,0,.4), 0 0 0 0 rgba(233,196,176,.5)}
+                 50%{box-shadow:0 8px 26px rgba(0,0,0,.4), 0 0 0 14px rgba(233,196,176,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+.main{position:relative;z-index:1;max-width:480px;margin:0 auto;
+      opacity:0;transition:opacity 1s ease .25s}
+.main.show{opacity:1}
+
+.section{padding:46px 22px;position:relative}
+.sec-title{
+  font-family:var(--font-kh-title);font-size:1.18rem;line-height:2;
+  color:var(--maroon);text-align:center;
+}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;
+         color:var(--gold);font-size:.72rem;margin:12px 0}
+.divider span{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider span:last-of-type{background:linear-gradient(90deg,var(--gold),transparent)}
+.divider.sm span{width:40px}
+.divider.gold{color:var(--gold)}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:52px 22px 40px;text-align:center;
+  background:
+    linear-gradient(180deg, var(--cream-2) 0%, var(--cream) 78%);
+  border-bottom:1px solid rgba(var(--gold-rgb),.22);
+}
+.hero-photo{display:flex;justify-content:center;margin-bottom:22px}
+.photo-ring{
+  width:200px;height:200px;border-radius:50%;overflow:hidden;position:relative;
+  border:3px solid var(--gold-light);
+  box-shadow:0 0 0 8px rgba(var(--gold-rgb),.14), var(--shadow);
+  background:linear-gradient(135deg,var(--tint-a1),var(--tint-a2));
+  animation:fadeUp 1s both;
+}
+.photo-ring img{width:100%;height:100%;object-fit:cover}
+.photo-fallback{
+  display:none;width:100%;height:100%;align-items:center;justify-content:center;
+  font-family:var(--font-script);font-size:3.4rem;color:var(--maroon);
+}
+.photo-fallback span{font-size:2rem;margin:0 6px;color:var(--gold)}
+.photo-ring.no-photo .photo-fallback{display:flex}
+
+.script-en{font-family:var(--font-script);font-size:1.8rem;color:var(--gold);line-height:1.4}
+/* ---------- ឈ្មោះកូនប្រុស / កូនស្រី ពីរជួរ ---------- */
+.couple-grid{
+  display:flex;align-items:stretch;justify-content:center;
+  gap:clamp(14px,5vw,34px);margin-top:10px;font-weight:400;
+}
+.cp{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.cp-label{
+  font-family:var(--font-kh);font-size:.76rem;font-weight:500;
+  letter-spacing:0;color:var(--gold);line-height:1.9;margin-bottom:3px;
+}
+.cp-name{
+  font-family:var(--font-kh-title);font-size:1.12rem;line-height:2;
+  color:var(--maroon);text-wrap:balance;
+}
+.cp-sep{
+  flex:0 0 1px;align-self:center;height:3.1em;
+  background:linear-gradient(180deg,transparent,rgba(201,164,127,.85),transparent);
+}
+@media (min-width:380px){ .cp-label{font-size:.82rem} }
+.hero-en{font-family:var(--font-en);letter-spacing:.16em;font-size:.86rem;color:var(--ink-soft);margin-top:8px}
+.hero-date{font-size:1rem;color:var(--maroon);font-weight:600;letter-spacing:0}
+
+/* ---------- PARENTS ---------- */
+.parents{background:var(--cream)}
+.parents-grid{margin-top:20px}
+.parent-card{text-align:center;padding:6px 0}
+.side-label{font-size:.82rem;color:var(--gold);letter-spacing:0;margin-bottom:6px}
+.p-name{font-family:var(--font-kh-title);font-size:1rem;line-height:2.15;color:var(--ink)}
+.parents-sep{display:flex;align-items:center;justify-content:center;gap:10px;
+             color:var(--gold);font-size:.7rem;margin:16px 0}
+.parents-sep span{height:1px;width:44px;background:rgba(var(--gold-rgb),.5)}
+
+/* ---------- INVITE ---------- */
+.invite{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
+.invite-card{
+  background:var(--card);border:1px solid rgba(var(--gold-rgb),.35);
+  border-radius:4px;padding:30px 22px;text-align:center;box-shadow:var(--shadow);
+  position:relative;
+}
+.invite-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(var(--gold-rgb),.2);
+  border-radius:2px;pointer-events:none}
+.invite-card p{font-size:.95rem;margin-top:12px;color:var(--ink-soft)}
+.invite-card .strong{color:var(--maroon);font-weight:600}
+.invite-card .thanks{margin-top:18px;font-family:var(--font-kh-title);font-size:.95rem;color:var(--gold)}
+
+/* ---------- COUNTDOWN ---------- */
+.countdown-sec{background:var(--maroon);color:var(--gold-soft);text-align:center}
+.countdown-sec .sec-title{color:var(--gold-light)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.cd-box{
+  background:rgba(255,255,255,.07);border:1px solid rgba(233,196,176,.35);
+  border-radius:8px;padding:14px 4px;
+}
+.cd-box b{display:block;font-size:1.55rem;color:var(--card);font-weight:700;line-height:1.3}
+.cd-box i{display:block;font-style:normal;font-size:.75rem;color:var(--gold-soft);margin-top:2px}
+.cd-note{margin-top:16px;font-size:.85rem;color:var(--gold-soft);opacity:.85}
+
+/* ---------- PROGRAM ---------- */
+.program{background:var(--cream)}
+.day-block{text-align:center;margin:26px 0 10px}
+.day-label{font-family:var(--font-kh-title);font-size:1rem;color:var(--maroon);line-height:2}
+.day-date{font-size:.88rem;color:var(--ink-soft)}
+.timeline{list-style:none;position:relative;margin:8px 0 0;padding-left:34px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);
+}
+.timeline li{position:relative;padding:12px 0}
+.dot{
+  position:absolute;left:-30px;top:18px;width:11px;height:11px;border-radius:50%;
+  background:var(--cream);border:2px solid var(--gold);
+  box-shadow:0 0 0 4px rgba(var(--gold-rgb),.15);
+}
+.t-time{font-size:.85rem;color:var(--gold);font-weight:600;letter-spacing:0}
+.t-name{font-family:var(--font-kh-title);font-size:.98rem;line-height:2;color:var(--ink)}
+
+/* ---------- LOCATION ---------- */
+.location{background:linear-gradient(180deg,var(--cream-2),var(--cream));text-align:center}
+.loc-card{
+  margin-top:16px;background:var(--card);border:1px solid rgba(var(--gold-rgb),.3);
+  border-radius:10px;padding:26px 20px;box-shadow:var(--shadow);
+}
+.ico-pin{width:34px;height:34px;color:var(--maroon);margin:0 auto 10px}
+.loc-line{font-family:var(--font-kh-title);font-size:1rem;line-height:2.1;color:var(--ink)}
+
+/* ---------- GALLERY ---------- */
+.gallery-sec{background:var(--cream)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.g-item{overflow:hidden;border-radius:8px;border:1px solid rgba(var(--gold-rgb),.3);
+        aspect-ratio:3/4;box-shadow:0 6px 18px rgba(var(--shadow-rgb),.12)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.g-item:active img{transform:scale(1.06)}
+.gallery-empty{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+.gallery-empty code{background:var(--cream-2);padding:2px 6px;border-radius:4px;font-size:.8rem}
+
+/* ---------- CONTACT ---------- */
+.contact{background:linear-gradient(180deg,var(--cream),var(--cream-2));text-align:center}
+.contact-btns{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+
+/* ---------- BUTTONS ---------- */
+.btn-gold,.btn-call{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-kh);font-size:.95rem;font-weight:600;text-decoration:none;
+  padding:14px 22px;border-radius:100px;border:0;cursor:pointer;
+  color:var(--card);background:linear-gradient(135deg,var(--maroon-light),var(--maroon) 60%,var(--maroon-deep));
+  box-shadow:0 8px 22px rgba(var(--maroon-rgb),.3);
+}
+.btn-gold{margin-top:18px}
+.btn-gold:active,.btn-call:active{transform:scale(.97)}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-kh);font-size:.95rem;font-weight:600;
+  padding:13px 22px;border-radius:100px;cursor:pointer;
+  color:var(--maroon);background:transparent;border:1.5px solid var(--gold);
+  width:100%;margin-top:22px;
+}
+.contact-btns .btn-outline{margin-top:0}
+.btn-outline:active{background:rgba(var(--gold-rgb),.12)}
+.ico{width:19px;height:19px;flex:none}
+
+/* ---------- MUSIC ---------- */
+.music-btn{
+  position:fixed;right:14px;bottom:18px;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,196,176,.6);
+  background:linear-gradient(135deg,var(--maroon-light),var(--maroon));
+  color:var(--gold-light);cursor:pointer;padding:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+.music-btn[hidden]{display:none}
+.music-btn.playing .ico-note{animation:spin 4s linear infinite}
+.music-btn.muted{opacity:.55}
+.music-btn.muted::after{
+  content:"";position:absolute;left:9px;top:21px;width:28px;height:1.6px;
+  background:var(--gold-light);transform:rotate(-45deg);border-radius:2px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  background:var(--maroon);color:var(--gold-soft);text-align:center;
+  padding:40px 22px calc(46px + env(safe-area-inset-bottom));
+}
+.f-thanks{font-family:var(--font-kh-title);font-size:1.1rem;line-height:2.1;color:var(--gold-light);margin-top:8px}
+.f-names{font-family:var(--font-kh-title);font-size:1rem;line-height:2.1;color:var(--card);margin-top:6px}
+.f-sub{font-family:var(--font-en);font-size:.82rem;letter-spacing:.12em;opacity:.75;margin-top:6px}
+
+/* ---------- PETALS ---------- */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.petal{
+  position:absolute;top:-6vh;width:12px;height:12px;border-radius:60% 0 60% 0;
+  background:linear-gradient(135deg,var(--tint-b1),var(--tint-b2));
+  opacity:.75;animation:fall linear infinite;
+}
+.petal.gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));opacity:.55}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0) translateX(0);opacity:0}
+  10%{opacity:.8}
+  100%{transform:translateY(108vh) rotate(540deg) translateX(40px);opacity:0}
+}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;left:50%;bottom:80px;transform:translate(-50%,20px);
+  background:var(--maroon);color:var(--gold-soft);padding:11px 20px;border-radius:100px;
+  font-size:.87rem;z-index:200;opacity:0;pointer-events:none;transition:.35s;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+@media (min-width:520px){
+  .cover-title{font-size:1.8rem}
+  .kh-name{font-size:1.65rem}
+  .cp-name{font-size:1.24rem}
+}
+
+/* =========================================================
+   🌿 ក្បាច់ផ្កាមាស / GOLD BOTANICAL ORNAMENTS
+   បំពេញកន្លែងទំនេរ — មិនប៉ះពាល់អត្ថបទដែលមានស្រាប់
+   ========================================================= */
+.frame{overflow:hidden}
+.orn{
+  position:absolute;width:112px;height:112px;pointer-events:none;z-index:0;
+  background:var(--orn-spray) no-repeat center/contain;
+  opacity:0;animation:ornIn 1.4s .5s forwards;
+}
+.o-tl{top:-10px;left:-10px}
+.o-tr{top:-10px;right:-10px;transform:scaleX(-1)}
+.o-bl{bottom:-10px;left:-10px;transform:scaleY(-1)}
+.o-br{bottom:-10px;right:-10px;transform:scale(-1)}
+@keyframes ornIn{to{opacity:.62}}
+.cover-content{z-index:1}
+
+/* ---- មែកផ្កាសងខាង / side sprigs in the hero ---- */
+.hero{position:relative;overflow:hidden}
+.sprig{
+  position:absolute;top:34%;width:52px;height:190px;pointer-events:none;z-index:0;
+  background:var(--orn-sprig) no-repeat center/contain;opacity:.42;
+}
+.s-left{left:-10px}
+.s-right{right:-10px;transform:scaleX(-1)}
+.hero > *:not(.sprig){position:relative;z-index:1}
+
+/* ---- ក្បាច់ជ្រុងក្នុងផ្នែកនីមួយៗ / per-section corner sprays ---- */
+.section,.footer{position:relative;overflow:hidden}
+.orn-tr::before,.orn-bl::after{
+  content:"";position:absolute;width:100px;height:100px;pointer-events:none;z-index:0;
+  background:var(--orn-spray) no-repeat center/contain;opacity:.3;
+}
+.orn-tr::before{top:8px;right:-16px;transform:scaleX(-1)}
+.orn-bl::after{bottom:8px;left:-16px;transform:scaleY(-1)}
+.on-dark.orn-tr::before,.on-dark.orn-bl::after{opacity:.42}
+.section > *,.footer > *{position:relative;z-index:1}
+.parents-grid,.timeline,.gallery,.contact-btns,.countdown{position:relative;z-index:1}
+
+@media (max-width:360px){
+  .orn{width:92px;height:92px}
+  .sprig{width:42px;height:160px;opacity:.34}
+  .orn-tr::before,.orn-bl::after{width:84px;height:84px}
+}
+
+/* =========================================================
+   🖥  អេក្រង់ធំ / DESKTOP & TABLET — ពេញអេក្រង់
+   ផ្ទៃខាងក្រោយពេញទទឹង អត្ថបទនៅកណ្ដាល (មិនប៉ះទូរស័ព្ទ)
+   ========================================================= */
+@media (min-width:560px){
+  .main{max-width:none}
+
+  /* ផ្នែកនីមួយៗលាតពេញទទឹង តែមាតិកានៅកណ្ដាល ៦២០px */
+  .hero,.section,.footer{
+    padding-left:max(22px,calc((100% - 620px) / 2));
+    padding-right:max(22px,calc((100% - 620px) / 2));
+  }
+
+  /* ក្បាច់ផ្កា និងមែកផ្កា ដើរតាមជួរមាតិកា មិនរត់ចេញឆ្ងាយ */
+  .s-left       {left:max(-10px,calc((100% - 800px) / 2))}
+  .s-right      {right:max(-10px,calc((100% - 800px) / 2))}
+  .orn-tr::before{right:max(-16px,calc((100% - 760px) / 2))}
+  .orn-bl::after {left:max(-16px,calc((100% - 760px) / 2))}
+
+  /* ធំល្មមនឹងអេក្រង់ */
+  .cover-inner{max-width:520px}
+  .frame{padding:44px 30px}
+  .photo-ring{width:240px;height:240px}
+  .cp-name{font-size:1.32rem}
+  .kh-name{font-size:1.75rem}
+  .cover-title{font-size:1.95rem}
+  .sec-title{font-size:1.35rem}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .contact-btns{flex-direction:row;justify-content:center;flex-wrap:wrap}
+  .contact-btns > *{flex:0 1 auto;min-width:210px}
+  .btn-outline{width:auto}
+}
+
+@media (min-width:1024px){
+  .hero,.section,.footer{
+    padding-left:max(22px,calc((100% - 720px) / 2));
+    padding-right:max(22px,calc((100% - 720px) / 2));
+  }
+  .hero{padding-top:72px;padding-bottom:60px}
+  .section{padding-top:64px;padding-bottom:64px}
+  .photo-ring{width:280px;height:280px}
+  .cp-name{font-size:1.44rem}
+  .cover-inner{max-width:560px}
+  .sprig{width:66px;height:240px}
+  .orn{width:132px;height:132px}
+  .orn-tr::before,.orn-bl::after{width:120px;height:120px}
+  .gallery{grid-template-columns:repeat(4,1fr);gap:14px}
+}
+
+/* =========================================================
+   🌸 ផ្ទៃខាងក្រោយពណ៌ផ្កាឈូក — ទំព័រខាងក្នុងតែប៉ុណ្ណោះ
+   ផ្ទាំងគម្របធៀប (.cover) នៅដដែល
+   ========================================================= */
+.main{position:relative;background:transparent}
+.main::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(170deg,
+    var(--bg-1) 0%, var(--bg-2) 32%, var(--bg-3) 58%, var(--bg-4) 100%);
+}
+
+/* ផ្នែកនីមួយៗថ្លា ឲ្យឃើញពណ៌ផ្កាឈូកឆ្លងកាត់ */
+.hero,.parents,.invite,.program,.location,.gallery-sec,.contact,.khqr-sec{background:transparent}
+.hero{border-bottom:0}
+
+/* ប្រអប់អត្ថបទ ៖ ស ច្បាស់លើផ្ទៃផ្កាឈូក */
+.invite-card,.loc-card{background:rgba(255,255,255,.93);backdrop-filter:blur(2px)}
+
+/* ---------- ផែនទីជារូបភាព ---------- */
+.map-pic{
+  margin:18px 0 0;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(var(--gold-rgb),.35);box-shadow:var(--shadow);background:var(--card);
+}
+.map-pic img{width:100%;display:block}
+
+/* ---------- KHQR ---------- */
+.khqr-sec{text-align:center}
+.khqr-lead{font-size:.9rem;color:var(--ink-soft);margin-top:10px}
+.khqr-card{
+  margin:16px auto 0;max-width:300px;background:var(--card);padding:10px;
+  border:1px solid rgba(var(--gold-rgb),.35);border-radius:14px;box-shadow:var(--shadow);
+}
+.khqr-card img{width:100%;display:block;border-radius:8px}
+.khqr-note{margin-top:10px;font-size:.8rem;color:var(--ink-soft)}
+
+/* កំណត់ចំណាំក្រោមអាល់ប៊ុម */
+.gallery-note{text-align:center;font-size:.82rem;color:var(--ink-soft);margin-top:12px;font-style:italic}
+
+/* =========================================================
+   🌸 ផ្ទាំងគម្របធៀប — ប្ដូរទៅពណ៌ផ្កាឈូក ដូចទំព័រខាងក្នុង
+   ========================================================= */
+.cover{
+  background:linear-gradient(165deg,var(--bg-1) 0%,var(--bg-5) 40%,var(--bg-6) 100%);
+}
+.frame{
+  background:rgba(255,255,255,.40);
+  border-color:rgba(var(--gold-rgb),.6);
+  box-shadow:inset 0 0 70px rgba(206,150,172,.28);
+}
+.frame::after{border-color:rgba(var(--gold-rgb),.35)}
+.corner{border-color:var(--gold);opacity:.95}
+
+.cover-content{color:var(--maroon-mid)}
+.cover-kh-sub{color:var(--accent)}
+.cover-title{color:var(--maroon-mid);text-shadow:0 2px 16px rgba(255,255,255,.75)}
+.kh-name{color:var(--maroon);text-shadow:0 1px 12px rgba(255,255,255,.7)}
+.amp{color:var(--gold)}
+.cover-date{color:var(--maroon-mid);font-weight:600}
+.cover-to{color:var(--ink-muted);opacity:1}
+.cover-guest{color:var(--maroon-mid)}
+.cover-hint{color:var(--ink-faint);opacity:1}
+
+.btn-open{
+  color:var(--card);
+  background:linear-gradient(135deg,var(--maroon-pale),var(--maroon) 55%,var(--maroon-mid));
+  box-shadow:0 8px 24px rgba(var(--maroon-rgb),.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 8px 24px rgba(var(--maroon-rgb),.34), 0 0 0 0 rgba(var(--gold-rgb),.45)}
+  50%    {box-shadow:0 8px 24px rgba(var(--maroon-rgb),.34), 0 0 0 14px rgba(var(--gold-rgb),0)}
+}
+@keyframes ornIn{to{opacity:.5}}
+
+/* =========================================================
+   🛕 ទំព័រមុខ — រចនាបទបែបខ្មែរ
+   ខ្លោងទ្វារ · ក្បាច់ជ្រុង · ក្បាច់ផ្ទៃ (គូរថ្មីទាំងស្រុង)
+   ========================================================= */
+/* ក្បាច់ផ្ទៃស្រាលៗពេញផ្ទាំងគម្រប */
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--orn-khmer-pattern) repeat;
+  background-size:118px 118px;
+  opacity:.1;
+}
+.cover-inner{position:relative;z-index:1}
+
+/* ខ្លោងទ្វារខាងលើ */
+.motif.top{
+  width:100%;max-width:330px;margin:0 auto 6px;opacity:1;
+  animation:fadeUp 1.1s .15s both;
+}
+
+/* ក្បាច់ជ្រុងខ្មែរ ជំនួសក្បាច់ផ្កាលោកខាងលិច */
+.orn{
+  background-image:var(--orn-kbach-corner);
+  width:86px;height:86px;
+}
+.o-tl{top:12px;left:12px}
+.o-tr{top:12px;right:12px}
+.o-bl{bottom:12px;left:12px}
+.o-br{bottom:12px;right:12px}
+
+/* ស៊ុមពីរជាន់បែបខ្មែរ */
+.frame{
+  border-width:2px;
+  border-color:var(--gold);
+  background:rgba(255,255,255,.46);
+}
+.frame::after{inset:9px;border-color:rgba(176,125,104,.5)}
+.corner{width:30px;height:30px;border-width:2.5px;border-color:var(--gold-deep)}
+
+/* អក្សរ */
+.cover-kh-sub{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--font-kh);font-size:1.02rem;font-weight:500;
+  letter-spacing:0;line-height:1.95;color:var(--accent);margin-bottom:1px;
+}
+.cover-kh-sub::before,.cover-kh-sub::after{
+  content:"";flex:0 0 auto;width:38px;height:1px;
+}
+.cover-kh-sub::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.cover-kh-sub::after{background:linear-gradient(90deg,var(--gold),transparent)}
+@media (min-width:560px){
+  .cover-kh-sub{font-size:1.14rem;gap:15px}
+  .cover-kh-sub::before,.cover-kh-sub::after{width:48px}
+}
+.cover-title{letter-spacing:0}
+.divider{color:var(--gold-deep)}
+.divider span{background:linear-gradient(90deg,transparent,var(--gold))}
+.divider span:last-of-type{background:linear-gradient(90deg,var(--gold),transparent)}
+
+@media (max-width:360px){
+  .motif.top{max-width:270px}
+  .orn{width:72px;height:72px}
+}
+
+/* ---------- និមិត្តសញ្ញាអក្សរខ្មែរក្នុងរង្វង់ ---------- */
+.photo-fallback{flex-direction:column;gap:0}
+.photo-fallback .mono-row{display:flex;align-items:center;gap:14px}
+.photo-fallback b{
+  font-family:var(--font-kh-title);font-weight:400;font-size:2.5rem;
+  color:var(--maroon-mid);line-height:1.35;
+}
+.photo-fallback i{
+  font-family:var(--font-script);font-style:normal;font-size:1.9rem;
+  color:var(--gold);line-height:1;margin:0;
+}
+.photo-fallback small{
+  font-family:var(--font-kh-title);font-size:.8rem;color:var(--maroon);
+  line-height:1.9;margin-top:2px;letter-spacing:0;
+}
+@media (min-width:560px){
+  .photo-fallback b{font-size:3rem}
+  .photo-fallback small{font-size:.92rem}
+}
+
+/* ---------- ឈ្មោះភ្ញៀវលើទំព័រមុខ / personalised guest name ---------- */
+.guest-plate{display:none}
+body.has-guest .guest-plate{
+  display:flex;align-items:center;justify-content:center;
+  gap:4px;margin:13px auto 2px;
+  width:min(100%,430px);
+}
+body.has-guest .cover-to{
+  font-size:.86rem;letter-spacing:0;color:var(--ink-faint);margin-bottom:0;
+}
+.gp-orn{
+  flex:0 0 28px;height:40px;
+  background:var(--orn-kbach-scroll) no-repeat center/contain;
+}
+.gp-orn.flip{transform:scaleX(-1)}
+.gp-box{
+  flex:1 1 auto;min-width:0;
+  padding:11px 16px;
+  background:linear-gradient(180deg,var(--maroon-mid),var(--maroon-dark));
+  border:1px solid var(--gold-metal);
+  border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),
+             inset 0 0 0 4px rgba(201,160,95,.55),
+             0 4px 16px rgba(112,59,70,.3);
+}
+.cover-guest{
+  display:block;
+  font-family:var(--font-kh-title);font-weight:400;
+  font-size:.92rem;line-height:1.9;letter-spacing:0;
+  color:var(--plate-text);text-wrap:balance;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+@media (min-width:380px){
+  .gp-orn{flex-basis:34px;height:46px}
+  .gp-box{padding:12px 20px}
+  .cover-guest{font-size:1rem}
+}
+@media (min-width:560px){
+  .gp-orn{flex-basis:44px;height:58px}
+  .gp-box{padding:14px 28px}
+  .cover-guest{font-size:1.14rem}
+}
+
+
+/* =========================================================
+   🌿🍒 ស្បែកងងឹត OLIVE / CHERRY — អក្សរ និងកាតលើផ្ទៃពណ៌ចាស់
+   (ពណ៌ផ្ទៃខាងក្រោយយកពីរូប ADNAA 2026 ដោយផ្ទាល់)
+   ========================================================= */
+body:is([data-theme="olive"],[data-theme="cherry"]){
+  --on-bg:#F2E6CF;        /* អក្សរធម្មតាលើផ្ទៃពណ៌ចាស់ */
+  --on-bg-soft:#C8BB9F;   /* អក្សរស្រាល */
+}
+
+/* ---------- ទំព័រខាងក្នុង ---------- */
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.sec-title,.cp-name,.hero-date,.day-label,.btn-outline){color:var(--gold-light)}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.p-name,.t-name){color:var(--on-bg)}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.hero-en,.day-date,.gallery-note,.gallery-empty,.khqr-lead,.khqr-note){color:var(--on-bg-soft)}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  .gallery-empty code{background:rgba(var(--gold-rgb),.16);color:var(--gold-light)}
+
+/* កាតក្រដាសក្រែមលើផ្ទៃពណ៌ចាស់ */
+body:is([data-theme="olive"],[data-theme="cherry"]) :is(.invite-card,.loc-card){
+  background:var(--card);
+  box-shadow:0 16px 44px rgba(0,0,0,.50);
+}
+body:is([data-theme="olive"],[data-theme="cherry"]) :is(.g-item,.khqr-card,.map-pic){
+  box-shadow:0 10px 28px rgba(0,0,0,.50);
+}
+
+/* ---------- ផ្ទាំងគម្រប ---------- */
+body:is([data-theme="olive"],[data-theme="cherry"]) .frame{
+  background:rgba(0,0,0,.26);
+  border-color:var(--gold);
+  box-shadow:inset 0 0 80px rgba(0,0,0,.45);
+}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.cover-content,.cover-date){color:var(--gold-soft)}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.cover-title,.kh-name){color:var(--gold-light);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.cover-kh-sub,.cover-to){color:var(--gold-soft);opacity:.92}
+body:is([data-theme="olive"],[data-theme="cherry"]) .cover-hint{color:var(--gold-soft);opacity:.7}
+body:is([data-theme="olive"],[data-theme="cherry"]) .cover::before{opacity:.16}
+
+/* ---------- ផ្ទាំងពណ៌ផ្ទុយគ្នា OLIVE ⇄ CHERRY (ដូចរូប ADNAA) ---------- */
+/* ស្បែក Cherry -> ផ្ទាំងរាប់ថយក្រោយ និង footer ជាពណ៌អូលីវ */
+body[data-theme="cherry"] :is(.countdown-sec,.footer){
+  background:#363509;                       /* អូលីវពីរូបផ្ទាល់ */
+  color:var(--gold-soft);
+}
+body[data-theme="cherry"] .cd-box{
+  background:rgba(201,160,95,.10);
+  border-color:rgba(232,213,166,.42);
+}
+/* ស្បែក Olive -> ផ្ទាំងរាប់ថយក្រោយ និង footer ជាពណ៌ទំពាំងបាយជូរ */
+body[data-theme="olive"] :is(.countdown-sec,.footer){
+  background:#32020E;                       /* ទំពាំងបាយជូរពីរូបផ្ទាល់ */
+  color:var(--gold-soft);
+}
+body[data-theme="olive"] .cd-box{
+  background:rgba(201,160,95,.10);
+  border-color:rgba(232,213,166,.42);
+}
+
+/* ---------- និមិត្តសញ្ញា «ដ & ស» ក្នុងរង្វង់ ---------- */
+body:is([data-theme="olive"],[data-theme="cherry"]) .photo-ring{
+  background:linear-gradient(135deg,var(--maroon-deep),var(--maroon-dark));
+  border-color:var(--gold);
+}
+body:is([data-theme="olive"],[data-theme="cherry"]) .photo-fallback b{
+  color:var(--gold-light);                  /* មាសស្រាល — អានច្បាស់លើផ្ទៃចាស់ */
+  text-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+body:is([data-theme="olive"],[data-theme="cherry"]) .photo-fallback i{
+  color:var(--gold-soft);
+}
+body:is([data-theme="olive"],[data-theme="cherry"]) .photo-fallback small{
+  color:var(--gold-soft);opacity:.85;
+}
+
+/* =========================================================
+   🖼 រូបថតជាផ្ទៃខាងក្រោយ (ស្រអាប់ ~២៨%)
+   ប្ដូររូប៖ assets/images/bg-photo.jpg
+   ប្ដូរកម្រិតស្រអាប់៖ កែលេខ .72 … .88 ខាងក្រោម
+      លេខតូច = រូបច្បាស់ជាង · លេខធំ = រូបស្រអាប់ជាង
+   ========================================================= */
+
+/* ទំព័រខាងក្នុង — ដាក់រូបពីក្រោមស្រទាប់ជម្រាល */
+body:is([data-theme="olive"],[data-theme="cherry"]) .main::before{
+  background-image:
+    linear-gradient(170deg, rgba(var(--page-rgb),.72) 0%,
+                            rgba(var(--page-rgb),.80) 55%,
+                            rgba(var(--page-rgb),.88) 100%),
+    url("../assets/images/bg-photo.jpg");
+  background-size:cover, cover;
+  background-position:center, center 18%;
+  background-repeat:no-repeat, no-repeat;
+}
+
+/* ផ្ទៃផ្នែកនីមួយៗត្រូវថ្លា ដើម្បីឲ្យឃើញរូប */
+body:is([data-theme="olive"],[data-theme="cherry"])
+  :is(.hero,.parents,.invite,.program,.location,.gallery-sec,.khqr-sec,.contact){
+  background:transparent;
+}
+
+/* ផ្ទាំងគម្រប — រូបដដែល ពីក្រោមស្រមោល */
+body[data-theme="cherry"] .cover{
+  background-image:
+    linear-gradient(165deg, rgba(50,2,14,.74) 0%, rgba(42,2,9,.84) 100%),
+    url("../assets/images/bg-photo.jpg");
+  background-size:cover, cover;
+  background-position:center, center 18%;
+  background-repeat:no-repeat, no-repeat;
+  background-color:#32020E;
+}
+body[data-theme="olive"] .cover{
+  background-image:
+    linear-gradient(165deg, rgba(54,53,9,.74) 0%, rgba(46,45,7,.84) 100%),
+    url("../assets/images/bg-photo.jpg");
+  background-size:cover, cover;
+  background-position:center, center 18%;
+  background-repeat:no-repeat, no-repeat;
+  background-color:#363509;
+}
+
+/* ---------- អេក្រង់ធំ (កុំព្យូទ័រ / tablet) ----------
+   រូបបញ្ឈរ — បង្ហាញទាំងមូល កុំពង្រីករហូតឃើញតែមុខ        */
+@media (min-width:640px){
+  body:is([data-theme="olive"],[data-theme="cherry"]) .main::before,
+  body[data-theme="cherry"] .cover,
+  body[data-theme="olive"] .cover{
+    background-size:cover, contain;
+    background-position:center, center center;
+    background-repeat:no-repeat, no-repeat;
+  }
+}
+
+/* =========================================================
+   ស្បែក ៤ — រាជវាំងមាស / ROYAL  (K-Invitation style)
+   ========================================================= */
+body[data-theme="royal"]{
+  --maroon:#8C1C18;
+  --maroon-deep:#5E100E;
+  --maroon-light:#A8302A;
+  --maroon-mid:#7A1714;
+  --maroon-dark:#4E0D0B;
+  --maroon-pale:#B9544E;
+  --ink-muted:#8A7350;
+  --ink-faint:#A99272;
+  --accent:#B8893A;
+  --gold:#A9802F;
+  --gold-deep:#8E6A22;
+  --gold-dark:#7A5A1A;
+  --gold-light:#E9CE8E;
+  --gold-metal:#D4AF53;
+  --gold-soft:#F6E9C9;
+  --plate-text:#F8EBC6;
+  --orn-spray:url("../assets/images/royal-corner.svg");
+  --orn-sprig:url("../assets/images/royal-corner.svg");
+  --orn-khmer-pattern:url("../assets/images/royal-corner.svg");
+  --orn-kbach-corner:url("../assets/images/royal-corner.svg");
+  --orn-kbach-scroll:url("../assets/images/royal-corner.svg");
+  --card:#FFFFFF;
+  --cream:#FBF5E9;
+  --cream-2:#F4E9D6;
+  --ink:#4A3421;
+  --ink-soft:#6E5733;
+  --tint-a1:#F7EAC9;
+  --tint-a2:#EBD8A9;
+  --tint-b1:#F3E6C8;
+  --tint-b2:#E0C98F;
+  --bg-1:#FDF8EE;
+  --bg-2:#F6EBD5;
+  --bg-3:#FBF3E3;
+  --bg-4:#F1E3C6;
+  --bg-5:#F8F0DE;
+  --bg-6:#EFE0BE;
+  --gold-rgb:169,128,47;
+  --maroon-rgb:140,28,24;
+  --shadow-rgb:130,104,56;
+  --gold-grad:linear-gradient(100deg,#9C7629 0%,#E3C87F 22%,#F7EEC9 40%,#D4AF53 58%,#A9802F 80%,#E2C684 100%);
+}
+
+/* ---------- អក្សរមាសរលោង / metallic gold text ---------- */
+body[data-theme="royal"] .gold-text,
+body[data-theme="royal"] .cover-title,
+body[data-theme="royal"] .kh-name,
+body[data-theme="royal"] .sec-title,
+body[data-theme="royal"] .sd-month,
+body[data-theme="royal"] .sd-day,
+body[data-theme="royal"] .cp-name,
+body[data-theme="royal"] .script-en{
+  background:var(--gold-grad);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+
+/* =========== COVER — ទ្វារមាស =========== */
+body[data-theme="royal"] .cover{
+  background:
+    linear-gradient(180deg, rgba(46,26,10,.56) 0%, rgba(46,26,10,.30) 26%,
+                             rgba(46,26,10,.46) 58%, rgba(36,19,6,.78) 100%),
+    url("../assets/images/royal-arch.svg") center/cover no-repeat,
+    #F4E9D6;
+  padding:20px 16px;
+}
+body[data-theme="royal"] .frame{
+  border:0;background:transparent;box-shadow:none;padding:10px 12px;
+}
+body[data-theme="royal"] .frame::after,
+body[data-theme="royal"] .corner,
+body[data-theme="royal"] .frame .orn,
+body[data-theme="royal"] .motif.top{display:none}
+
+body[data-theme="royal"] .cover-kh-sub{display:none}
+body[data-theme="royal"] .cover-title{
+  font-size:1.42rem;line-height:2;margin:0 0 4px;
+  text-shadow:0 2px 20px rgba(0,0,0,.55);
+  filter:drop-shadow(0 1px 10px rgba(0,0,0,.5));
+}
+body[data-theme="royal"] .cover-content .divider{display:none}
+
+/* រូបពងក្រពើពីរ / dual oval portraits */
+.cover-ovals{display:none}
+body[data-theme="royal"] .cover-ovals{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 14px;
+  animation:fadeUp .9s .15s both;
+}
+.oval{
+  position:relative;width:38%;max-width:132px;aspect-ratio:3/4;flex:none;
+  border-radius:50% / 50%;overflow:hidden;
+  background:linear-gradient(160deg,#F7EEC9,#D4AF53 48%,#9C7629);
+  padding:4px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45), 0 0 0 1px rgba(255,244,214,.55);
+}
+.oval img{width:100%;height:100%;object-fit:cover;border-radius:50% / 50%;display:block}
+.oval::after{
+  content:"";position:absolute;inset:4px;border-radius:50% / 50%;
+  border:1.5px solid rgba(255,246,222,.75);pointer-events:none;
+}
+.oval-amp{
+  font-family:var(--font-script);font-size:2rem;line-height:1;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));
+}
+
+body[data-theme="royal"] .cover-names{
+  display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px;flex-wrap:wrap;
+}
+body[data-theme="royal"] .kh-name{
+  font-size:1.26rem;line-height:1.95;text-shadow:none;
+  filter:drop-shadow(0 2px 9px rgba(0,0,0,.55));
+}
+body[data-theme="royal"] .cover-names .amp{
+  font-size:1.5rem;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+body[data-theme="royal"] .cover-date{
+  color:var(--gold-soft);font-size:.92rem;margin-top:2px;
+  text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+body[data-theme="royal"] .cover-to{
+  margin-top:14px;font-size:.92rem;color:var(--gold-soft);opacity:1;
+  text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+
+/* ផ្ទាំងឈ្មោះភ្ញៀវ — ក្រហមស៊ុមមាស */
+body[data-theme="royal"] .guest-plate .gp-orn{display:none}
+body[data-theme="royal"] .guest-plate{
+  display:flex;justify-content:center;margin-top:10px;
+}
+body[data-theme="royal"] .guest-plate .gp-box{
+  display:block;width:100%;max-width:290px;
+  background:linear-gradient(180deg,#A5241F,#7C1613 60%,#5E100E);
+  border:1.5px solid transparent;border-radius:10px;
+  background-origin:border-box;
+  box-shadow:0 8px 22px rgba(0,0,0,.45), inset 0 0 0 1px rgba(233,206,142,.85);
+  padding:9px 16px;
+}
+body[data-theme="royal"] .cover-guest{
+  font-family:var(--font-kh-title);font-size:.98rem;line-height:2;
+  color:var(--plate-text);font-weight:400;
+}
+body[data-theme="royal"] .cover-guest:empty::before{content:"ភ្ញៀវកិត្តិយស";opacity:.95}
+body[data-theme="royal"] .cover-guest:empty{min-height:1.9em;display:block}
+
+/* ប៊ូតុងបើក — ស៊ុមមាស */
+body[data-theme="royal"] .btn-open{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:290px;margin:12px auto 0;
+  font-family:var(--font-kh-title);font-size:.95rem;font-weight:400;
+  padding:11px 20px;border-radius:10px;
+  color:#5E4411;
+  background:linear-gradient(180deg,#FBF3DC,#EFDEAF 55%,#DCC286);
+  box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 0 0 1.5px rgba(154,118,41,.9);
+  animation:fadeUp .9s .8s both, royalPulse 2.8s 2s ease-in-out infinite;
+}
+body[data-theme="royal"] .btn-open::after{
+  content:"›";font-family:var(--font-en);font-size:1.5rem;line-height:1;
+  color:#8E6A22;margin-top:-3px;
+}
+@keyframes royalPulse{
+  0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 0 0 1.5px rgba(154,118,41,.9), 0 0 0 0 rgba(233,206,142,.55)}
+  50%    {box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 0 0 1.5px rgba(154,118,41,.9), 0 0 0 13px rgba(233,206,142,0)}
+}
+body[data-theme="royal"] .cover-hint{color:var(--gold-soft);opacity:.75;margin-top:14px}
+
+/* =========== ផ្ទៃខាងក្នុង / INNER PAGES =========== */
+body[data-theme="royal"]{background:var(--cream)}
+body[data-theme="royal"]::before{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,175,83,.16), transparent 55%),
+    radial-gradient(circle at 10% 30%, rgba(212,175,83,.10), transparent 40%),
+    radial-gradient(circle at 92% 72%, rgba(212,175,83,.10), transparent 42%),
+    linear-gradient(180deg,#FDF9F0,#F6EEDC);
+}
+/* ស៊ុមក្បាច់ផ្កាមាសជុំវិញអេក្រង់ */
+body[data-theme="royal"]:not(.locked)::after{
+  content:"";position:fixed;inset:0;z-index:6;pointer-events:none;
+  background:
+    url("../assets/images/royal-corner.svg") left top/128px no-repeat,
+    url("../assets/images/royal-corner.svg") right top/128px no-repeat,
+    url("../assets/images/royal-corner.svg") left bottom/128px no-repeat,
+    url("../assets/images/royal-corner.svg") right bottom/128px no-repeat;
+  opacity:.72;
+}
+body[data-theme="royal"]:not(.locked)::after{
+  background-image:
+    url("../assets/images/royal-corner.svg"),
+    url("../assets/images/royal-corner.svg"),
+    url("../assets/images/royal-corner.svg"),
+    url("../assets/images/royal-corner.svg");
+  background-position:left top, right top, left bottom, right bottom;
+  background-size:128px 128px;
+  background-repeat:no-repeat;
+}
+@media (min-width:520px){
+  body[data-theme="royal"]:not(.locked)::after{background-size:168px 168px}
+}
+
+body[data-theme="royal"] .main{max-width:460px}
+body[data-theme="royal"] :is(.hero,.parents,.invite,.program,.location,
+                             .gallery-sec,.khqr-sec,.contact){background:transparent}
+body[data-theme="royal"] .section{padding:38px 20px}
+body[data-theme="royal"] :is(.orn-tr,.orn-bl)::before,
+body[data-theme="royal"] :is(.orn-tr,.orn-bl)::after{opacity:.22}
+
+body[data-theme="royal"] .sec-title{
+  font-size:1.26rem;line-height:2;filter:drop-shadow(0 1px 1px rgba(154,118,41,.22));
+}
+body[data-theme="royal"] .divider{color:var(--gold-metal)}
+body[data-theme="royal"] .divider span{
+  background:linear-gradient(90deg,transparent,var(--gold-metal));
+}
+body[data-theme="royal"] .divider span:last-of-type{
+  background:linear-gradient(90deg,var(--gold-metal),transparent);
+}
+
+/* កាតសមាស / white cards */
+body[data-theme="royal"] :is(.invite-card,.loc-card,.parents-card,.sd-card,.khqr-card){
+  background:#fff;border-radius:20px;
+  box-shadow:0 12px 34px rgba(var(--shadow-rgb),.16), 0 0 0 1px rgba(var(--gold-rgb),.16);
+}
+body[data-theme="royal"] .invite-card{padding:26px 20px}
+body[data-theme="royal"] .invite-card::before{display:none}
+body[data-theme="royal"] .invite-card p{color:var(--ink-soft);font-size:.93rem}
+body[data-theme="royal"] .invite-card .strong{color:var(--maroon)}
+body[data-theme="royal"] .invite-card .thanks{color:var(--gold-deep)}
+
+/* ចំណងជើងអង់គ្លេស / WEDDING INVITATION */
+.en-head{display:none}
+body[data-theme="royal"] .en-head{
+  display:block;font-family:var(--font-en);font-weight:400;
+  text-transform:uppercase;letter-spacing:.3em;font-size:.82rem;
+  color:var(--gold-deep);margin:4px 0 2px;line-height:1.8;
+}
+body[data-theme="royal"] .en-body{
+  display:block;font-family:var(--font-en);font-style:italic;
+  font-size:1.02rem;line-height:1.72;color:var(--ink-soft);margin-top:10px;
+}
+.en-body{display:none}
+body[data-theme="royal"] .en-rule{
+  display:block;height:1px;margin:14px auto;max-width:200px;
+  background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.55),transparent);
+}
+.en-rule{display:none}
+
+/* មាតាបិតា — ស្លាកមាសពីរជួរ (រូបទី៤) */
+body[data-theme="royal"] .parents-grid{
+  background:#fff;border-radius:20px;padding:20px 14px;margin-top:18px;
+  box-shadow:0 12px 34px rgba(var(--shadow-rgb),.16), 0 0 0 1px rgba(var(--gold-rgb),.16);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:4px;
+}
+body[data-theme="royal"] .parent-card{padding:2px 2px}
+body[data-theme="royal"] .side-label{
+  display:inline-block;font-family:var(--font-kh-title);font-size:.72rem;line-height:1.9;
+  color:#6E5118;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  background:linear-gradient(180deg,#F9EFD2,#EBD9A9);
+  box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.45);
+}
+body[data-theme="royal"] .p-name{font-size:.92rem;line-height:2.1;color:var(--ink)}
+body[data-theme="royal"] .parents-sep{
+  flex-direction:column;gap:8px;align-self:stretch;margin:0;padding-top:6px;
+}
+body[data-theme="royal"] .parents-sep span{
+  width:1px;height:100%;min-height:34px;flex:1;
+  background:linear-gradient(180deg,transparent,rgba(var(--gold-rgb),.5),transparent);
+}
+body[data-theme="royal"] .parents-sep{color:var(--gold-metal);font-size:1rem}
+
+/* =========== SAVE THE DATE (រូបទី៥) =========== */
+.save-date{display:none}
+body[data-theme="royal"] .save-date{display:block}
+body[data-theme="royal"] .sd-card{padding:24px 18px 26px;text-align:center;position:relative}
+.sd-ico{
+  width:58px;height:58px;border-radius:50%;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#F7EEC9,#D4AF53 52%,#9C7629);
+  box-shadow:0 8px 20px rgba(var(--shadow-rgb),.28);
+}
+.sd-ico svg{width:26px;height:26px;color:#fff;stroke-width:1.8}
+.sd-pill{
+  display:inline-block;font-family:var(--font-en);text-transform:uppercase;
+  letter-spacing:.26em;font-size:.72rem;color:#6E5118;
+  padding:5px 16px;border-radius:999px;line-height:1.9;
+  background:linear-gradient(180deg,#F9EFD2,#EBD9A9);
+  box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.45);
+}
+.sd-month{font-family:var(--font-kh-title);font-size:1.3rem;line-height:2;margin-top:12px}
+.sd-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:2px}
+.sd-side{font-size:.82rem;color:var(--ink-soft);line-height:1.9}
+.sd-side b{display:block;font-weight:500;color:var(--ink)}
+.sd-side.l{text-align:right}.sd-side.r{text-align:left}
+.sd-day{font-family:var(--font-kh-title);font-size:3.9rem;line-height:1.25}
+.sd-rule{height:1px;margin:6px 0 8px;
+  background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.5),transparent)}
+.sd-year{font-size:.86rem;color:var(--ink-soft);margin-top:4px}
+
+/* =========== ផ្សេងៗ =========== */
+body[data-theme="royal"] .countdown-sec{
+  background:linear-gradient(180deg,#7C1613,#5E100E);color:var(--gold-soft);
+  border-radius:0;
+}
+body[data-theme="royal"] .countdown-sec .sec-title{
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+body[data-theme="royal"] .cd-box{
+  background:rgba(233,206,142,.12);border:1px solid rgba(233,206,142,.42);border-radius:12px;
+}
+body[data-theme="royal"] .cd-box b{color:#FBF3DC}
+body[data-theme="royal"] .cd-box i{color:var(--gold-light)}
+
+body[data-theme="royal"] .photo-ring{
+  background:linear-gradient(160deg,#F7EEC9,#D4AF53 50%,#9C7629);
+  border-color:var(--gold-metal);
+}
+body[data-theme="royal"] .photo-fallback b{color:#7C5A17}
+body[data-theme="royal"] .script-en{font-size:1.7rem;filter:drop-shadow(0 1px 1px rgba(154,118,41,.2))}
+body[data-theme="royal"] .hero-en{color:var(--gold-deep);font-size:.84rem}
+body[data-theme="royal"] .hero-date{color:var(--maroon)}
+body[data-theme="royal"] .cp-label{color:var(--gold-deep)}
+body[data-theme="royal"] .day-label{color:var(--maroon)}
+body[data-theme="royal"] .t-time{color:var(--gold-deep)}
+body[data-theme="royal"] .timeline::before{background:rgba(var(--gold-rgb),.42)}
+body[data-theme="royal"] .dot{background:var(--gold-metal);box-shadow:0 0 0 4px rgba(var(--gold-rgb),.16)}
+
+body[data-theme="royal"] :is(.btn-gold,.btn-call){
+  background:linear-gradient(180deg,#A5241F,#7C1613 60%,#5E100E);
+  color:var(--plate-text);border-radius:12px;
+  box-shadow:0 8px 20px rgba(var(--maroon-rgb),.30), inset 0 0 0 1.5px rgba(233,206,142,.8);
+}
+body[data-theme="royal"] .btn-outline{
+  background:linear-gradient(180deg,#FBF3DC,#EFDEAF 55%,#DCC286);
+  color:#5E4411;border:0;border-radius:12px;
+  box-shadow:0 6px 16px rgba(var(--shadow-rgb),.22), inset 0 0 0 1.5px rgba(154,118,41,.75);
+}
+body[data-theme="royal"] .g-item{
+  border-radius:16px;border:1px solid rgba(var(--gold-rgb),.35);
+  box-shadow:0 8px 22px rgba(var(--shadow-rgb),.14);
+}
+body[data-theme="royal"] .footer{
+  background:linear-gradient(180deg,#7C1613,#5E100E);color:var(--gold-soft);
+}
+body[data-theme="royal"] .music-btn{
+  background:linear-gradient(180deg,#FBF3DC,#EFDEAF 55%,#DCC286);
+  color:#7C5A17;box-shadow:0 6px 18px rgba(var(--shadow-rgb),.3);
+}
+
+/* មេអំបៅ / butterflies */
+.bfly{display:none}
+body[data-theme="royal"] .bfly{
+  display:block;position:fixed;z-index:7;pointer-events:none;
+  width:36px;opacity:.72;
+  animation:flutter 7s ease-in-out infinite;
+}
+body[data-theme="royal"] .bfly.b1{left:5%;top:22%;animation-delay:0s}
+body[data-theme="royal"] .bfly.b2{right:6%;top:52%;width:28px;animation-delay:1.6s}
+body[data-theme="royal"] .bfly.b3{left:8%;bottom:16%;width:24px;animation-delay:3.1s}
+@keyframes flutter{
+  0%,100%{transform:translate(0,0) rotate(-6deg)}
+  33%    {transform:translate(10px,-16px) rotate(5deg)}
+  66%    {transform:translate(-8px,-6px) rotate(-3deg)}
+}
+
+/* ---------- ជួសជុល ROYAL ១ : ភាពច្បាស់អក្សរមាស ---------- */
+body[data-theme="royal"]{
+  /* មាសភ្លឺ — សម្រាប់អក្សរលើផ្ទៃងងឹត (គម្រប / រាប់ថយក្រោយ) */
+  --gold-grad:linear-gradient(100deg,#9C7629 0%,#E3C87F 22%,#F7EEC9 40%,#D4AF53 58%,#A9802F 80%,#E2C684 100%);
+  /* មាសចាស់ — សម្រាប់អក្សរលើផ្ទៃពណ៌ទឹកដោះ (អានច្បាស់ជាង) */
+  --gold-grad-dark:linear-gradient(100deg,#6F5214 0%,#A98331 20%,#D8B962 40%,#8E6A22 60%,#6F5214 82%,#A9802F 100%);
+}
+body[data-theme="royal"] :is(.sec-title,.cp-name,.script-en,.sd-month,.sd-day,.f-thanks){
+  background:var(--gold-grad-dark);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+body[data-theme="royal"] .script-en{filter:drop-shadow(0 1px 1px rgba(110,81,24,.28))}
+body[data-theme="royal"] .sec-title{filter:none}
+body[data-theme="royal"] .footer .f-thanks{
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+
+/* ---------- ជួសជុល ROYAL ២ : ស៊ុមក្បាច់តូចល្មម ---------- */
+body[data-theme="royal"]:not(.locked)::after{
+  background-size:92px 92px;
+  opacity:.5;
+}
+@media (min-width:520px){
+  body[data-theme="royal"]:not(.locked)::after{background-size:124px 124px;opacity:.55}
+}
+
+/* ---------- ជួសជុល ROYAL ៣ : HERO ប្រើរូបពងក្រពើពីរ ---------- */
+body[data-theme="royal"] .hero-photo{display:none}
+.hero-ovals{display:none}
+body[data-theme="royal"] .hero-ovals{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:0 auto 20px;max-width:300px;
+}
+body[data-theme="royal"] .hero-ovals .oval{
+  max-width:116px;box-shadow:0 10px 24px rgba(var(--shadow-rgb),.26), 0 0 0 1px rgba(255,244,214,.9);
+}
+body[data-theme="royal"] .hero-ovals .oval-amp{
+  filter:none;font-size:1.8rem;
+  background:var(--gold-grad-dark);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+
+/* ---------- ជួសជុល ROYAL ៤ : គម្រប ---------- */
+body[data-theme="royal"] .cover{
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 46%, rgba(32,16,4,.30) 0%, rgba(32,16,4,.62) 62%, rgba(26,12,2,.84) 100%),
+    linear-gradient(180deg, rgba(40,22,8,.52) 0%, rgba(40,22,8,.12) 22%,
+                             rgba(40,22,8,.40) 62%, rgba(30,15,4,.80) 100%),
+    url("../assets/images/royal-arch.svg") center/cover no-repeat,
+    #3A2410;
+}
+body[data-theme="royal"] .cover-title{
+  font-size:1.3rem;margin-top:6px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(0,0,0,.6));
+}
+/* ឈ្មោះ ត្រង់ក្រោមរូបនីមួយៗ */
+body[data-theme="royal"] .cover-names{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:10px;max-width:330px;margin:4px auto 6px;
+}
+body[data-theme="royal"] .kh-name{font-size:1.12rem;line-height:1.9}
+body[data-theme="royal"] .cover-names .amp{font-size:1.3rem}
+.cover-ovals{gap:12px}
+body[data-theme="royal"] .cover-ovals{max-width:330px;margin:10px auto 12px}
+body[data-theme="royal"] .oval-amp{
+  font-size:2.3rem;filter:drop-shadow(0 2px 10px rgba(0,0,0,.9));
+}
+body[data-theme="royal"] .oval{width:auto;flex:1 1 0;max-width:138px}
+
+/* ---------- ជួសជុល ROYAL ៥ : ស្រមោលគម្របស្រាលជាង ---------- */
+/* ខាងលើភ្លឺ (ឃើញកម្រងផ្កា + ខ្នងទ្វារ) · ខាងក្រោមងងឹតបន្តិច (អានអក្សរច្បាស់) */
+body[data-theme="royal"] .cover{
+  background:
+    linear-gradient(180deg,
+      rgba(30,15,4,.14)  0%,
+      rgba(30,15,4,.05) 24%,
+      rgba(30,15,4,.30) 42%,
+      rgba(30,15,4,.50) 68%,
+      rgba(24,11,2,.72) 100%),
+    url("../assets/images/royal-arch.svg") center/cover no-repeat,
+    #3A2410;
+}
+body[data-theme="royal"] .cover-title{
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(60,30,6,.9));
+}
+body[data-theme="royal"] .kh-name{
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(60,30,6,.8));
+}
+body[data-theme="royal"] :is(.cover-date,.cover-to){
+  text-shadow:0 1px 4px rgba(0,0,0,.9), 0 0 14px rgba(50,25,5,.85);
+}
+body[data-theme="royal"] .cover-hint{text-shadow:0 1px 5px rgba(0,0,0,.9)}
+
+/* ---------- ជួសជុល ROYAL ៦ : ចំណងជើង + អេក្រង់ធំ ---------- */
+/* ស្បែករាជវាំងបន្ថែមពាក្យ «សិរីមង្គល» ខាងមុខ — ស្បែកផ្សេងមិនប៉ះពាល់ */
+body[data-theme="royal"] .cover-title::before{content:"សិរីមង្គល"}
+
+/* អេក្រង់ធំ — បង្ហាញទ្វារទាំងមូល កុំពង្រីករហូតឃើញតែកណ្ដាល */
+@media (min-width:640px){
+  body[data-theme="royal"] .cover{
+    background-size:auto, contain, auto;
+    background-position:center, center, center;
+    background-repeat:no-repeat, no-repeat, no-repeat;
+  }
+}
+
+/* ---------- ជួសជុល ROYAL ៧ : អេក្រង់ទាប ---------- */
+/* បើកញ្ចក់ browser ទាបពេក — ឲ្យរំកិលបាន កុំឲ្យប៊ូតុងលាក់ */
+.cover{overflow-y:auto;overflow-x:hidden}
+body[data-theme="royal"] .cover{align-items:flex-start}
+body[data-theme="royal"] .cover-inner{margin:auto 0;padding:14px 0 24px}
+
+/* ---------- ជួសជុល ROYAL ៨ : ផ្ទាំងក្រហមទន់រលោង ---------- */
+/* ពីមុន៖ ប្លុកក្រហមមុតជ្រុង ប៉ះពណ៌ទឹកដោះភ្លាម — មើលមិនរលូន */
+/* ឥឡូវ៖ កាតមូលជ្រុង ពណ៌ជម្រាលរលោង ស៊ុមមាសស្តើង ស្រមោលទន់ */
+body[data-theme="royal"] :is(.countdown-sec,.footer){
+  position:relative;
+  margin:22px 14px;
+  border-radius:26px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 86% at 50% -6%, rgba(255,222,163,.20), rgba(255,222,163,0) 62%),
+    radial-gradient(90% 70% at 50% 108%, rgba(255,222,163,.10), rgba(255,222,163,0) 60%),
+    linear-gradient(168deg,#96241D 0%,#801914 34%,#6A120F 68%,#540C0A 100%);
+  box-shadow:
+    0 20px 46px rgba(84,12,10,.26),
+    inset 0 0 0 1px rgba(233,206,142,.34),
+    inset 0 1px 0 rgba(255,236,196,.22);
+  color:var(--gold-soft);
+}
+/* ក្បាច់មាសស្តើងខាងក្នុង */
+body[data-theme="royal"] :is(.countdown-sec,.footer)::after{
+  content:"";position:absolute;
+  top:9px;right:9px;bottom:9px;left:9px;
+  width:auto;height:auto;transform:none;background-image:none;
+  border-radius:19px;
+  border:1px solid rgba(233,206,142,.20);pointer-events:none;opacity:1;
+}
+/* លាក់ក្បាច់ចាស់ដែលលេចក្នុងកាតក្រហម */
+body[data-theme="royal"] :is(.countdown-sec,.footer)::before{display:none}
+body[data-theme="royal"] .countdown-sec{padding:34px 20px 36px}
+body[data-theme="royal"] .footer{padding:30px 20px 34px;margin-bottom:28px}
+body[data-theme="royal"] .cd-box{
+  background:linear-gradient(180deg,rgba(255,238,205,.16),rgba(255,238,205,.06));
+  border:1px solid rgba(233,206,142,.38);
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.18);
+}
+body[data-theme="royal"] .f-sub{color:rgba(246,233,201,.78)}
+body[data-theme="royal"] .cd-note{color:rgba(246,233,201,.82)}
+
+/* ---------- ប៊ូតុងរក្សាទុក QR ---------- */
+.btn-save{margin-top:16px}
+body[data-theme="royal"] .btn-save{
+  background:linear-gradient(180deg,#FBF3DC,#EFDEAF 55%,#DCC286);
+  color:#5E4411;
+  box-shadow:0 8px 20px rgba(var(--shadow-rgb),.22), inset 0 0 0 1.5px rgba(154,118,41,.75);
+}
+body[data-theme="royal"] .btn-save .ico{color:#8E6A22}
+body[data-theme="royal"] .khqr-card{padding:14px;border-radius:20px}
+body[data-theme="royal"] .khqr-note{margin-top:12px}
+
+/* ---------- ជួសជុល ROYAL ៩ : អក្សរអង់គ្លេសក្នុងកាតក្រហម ---------- */
+body[data-theme="royal"] .f-sub{
+  color:#F3E4C2;opacity:.95;font-size:1.02rem;letter-spacing:.06em;
+}
