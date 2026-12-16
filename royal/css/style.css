@@ -1505,3 +1505,70 @@ body[data-theme="royal"] .f-sub{
   color:var(--ink-soft);opacity:.85;text-align:center;line-height:1.9;
 }
 body[data-theme="royal"] .qr-hint{color:var(--ink-soft);opacity:.8}
+
+/* ==========================================================
+   ជួសជុល ROYAL ១១
+   ១. ប៊ូតុងចម្រៀង ទៅជ្រុងខាងលើឆ្វេង (ដូចគេហទំព័រពិត)
+   ២. ពណ៌ប៊ូតុងចម្រៀង — ពីមាសស្លេកលើផ្ទៃក្រែម (មើលស្ទើរមិនឃើញ)
+      ទៅជាក្រហមជ្រៅ ស៊ុមមាស ចំណាំងភ្លឺ
+   ៣. ប៊ូតុងប្ដូរភាសា ខ្មែរ / EN នៅជ្រុងខាងលើស្ដាំ
+   ========================================================== */
+
+/* ---- ១ · ទីតាំង ---- */
+.music-btn{
+  left:12px;top:calc(10px + env(safe-area-inset-top));
+  right:auto;bottom:auto;z-index:120;
+}
+
+/* ---- ២ · ពណ៌ ---- */
+body[data-theme="royal"] .music-btn{
+  border:1px solid rgba(233,206,142,.85);
+  background:
+    radial-gradient(120% 110% at 32% 18%, rgba(255,226,170,.42), rgba(255,226,170,0) 58%),
+    linear-gradient(162deg,#A3251D 0%,#8C1C18 40%,#6A120F 100%);
+  color:#F6E9C9;
+  box-shadow:
+    0 8px 20px rgba(84,12,10,.34),
+    inset 0 1px 0 rgba(255,236,196,.34);
+}
+body[data-theme="royal"] .music-btn.muted::after{background:#F6E9C9}
+body[data-theme="royal"] .music-btn:active{transform:scale(.94)}
+
+/* ---- ៣ · ប៊ូតុងប្ដូរភាសា ---- */
+.lang-btn{
+  position:fixed;z-index:150;
+  top:calc(10px + env(safe-area-inset-top));right:12px;
+  display:flex;align-items:center;gap:2px;padding:3px;
+  border:1px solid rgba(192,139,119,.55);border-radius:999px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:0 4px 14px rgba(120,80,85,.2);
+  cursor:pointer;-webkit-appearance:none;appearance:none;
+}
+.lang-btn .lg-opt{
+  display:block;padding:2px 11px;border-radius:999px;
+  font-family:var(--font-kh);font-size:.78rem;font-weight:600;
+  line-height:1.85;letter-spacing:0;white-space:nowrap;
+  color:var(--ink-soft);transition:background .25s,color .25s;
+}
+.lang-btn .lg-opt[data-lang-opt="en"]{font-family:var(--font-en);letter-spacing:.06em}
+.lang-btn .lg-opt.on{
+  background:linear-gradient(135deg,var(--maroon-light),var(--maroon));
+  color:#FFF4EE;box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+.lang-btn:active{transform:scale(.96)}
+
+/* ស្បែករាជវាំង — គ្រាប់មាសលើផ្ទៃទន់ */
+body[data-theme="royal"] .lang-btn{
+  border-color:rgba(169,128,47,.65);
+  background:rgba(251,245,233,.92);
+  box-shadow:0 6px 16px rgba(130,104,56,.26);
+}
+body[data-theme="royal"] .lang-btn .lg-opt{color:var(--ink-soft)}
+body[data-theme="royal"] .lang-btn .lg-opt.on{
+  background:linear-gradient(162deg,#A3251D 0%,#8C1C18 45%,#6A120F 100%);
+  color:#F6E9C9;box-shadow:0 2px 9px rgba(84,12,10,.34);
+}
+
+/* ពេលបង្ហាញជាអង់គ្លេស — កុំដាក់ពាក្យ «សិរីមង្គល» ពីមុខចំណងជើង */
+body[data-theme="royal"][data-lang="en"] .cover-title::before{content:"";display:none}
