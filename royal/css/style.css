@@ -1498,3 +1498,10 @@ body[data-theme="royal"] .khqr-note{margin-top:12px}
 body[data-theme="royal"] .f-sub{
   color:#F3E4C2;opacity:.95;font-size:1.02rem;letter-spacing:.06em;
 }
+
+/* ---------- ជួសជុល ROYAL ១០ — អត្ថបទណែនាំក្រោមប៊ូតុងរក្សាទុក QR ---------- */
+.qr-hint{
+  margin-top:10px;font-family:var(--font-kh);font-size:.78rem;
+  color:var(--ink-soft);opacity:.85;text-align:center;line-height:1.9;
+}
+body[data-theme="royal"] .qr-hint{color:var(--ink-soft);opacity:.8}

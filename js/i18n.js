@@ -85,7 +85,7 @@ window.I18N = {
     'qr.title'         : 'អំណោយជូនពរ',
     'qr.lead'          : 'សម្រាប់ញាតិមិត្តដែលនៅឆ្ងាយ អាចជូនពរតាម KHQR បាន',
     'qr.note'          : 'ស្កេនដោយកម្មវិធីធនាគារណាមួយដែលមាន KHQR',
-    'qr.alt'           : 'KHQR ធនាគារអេស៊ីលីដា — ROM DAVIN',
+    'qr.alt'           : 'KHQR ប្រព័ន្ធបាគង — DAVIN ROM',
 
     /* ---- ទំនាក់ទំនង / CONTACT ---- */
     'contact.title'    : 'ទំនាក់ទំនង',
@@ -195,7 +195,7 @@ window.I18N = {
     'qr.title'         : 'Wedding Gift',
     'qr.lead'          : 'For family and friends far away, you may send your blessings via KHQR',
     'qr.note'          : 'Scan with any banking app that supports KHQR',
-    'qr.alt'           : 'KHQR — ACLEDA Bank — ROM DAVIN',
+    'qr.alt'           : 'KHQR — Bakong — DAVIN ROM',
 
     /* ---- CONTACT ---- */
     'contact.title'    : 'Contact',

@@ -284,12 +284,44 @@
   (function qrSave() {
     const btn = $('#qrSaveBtn');
     if (!btn) return;
+    const url  = btn.getAttribute('href');
+    const name = btn.getAttribute('download') || 'KHQR.jpg';
+
+    /* ទូរស័ព្ទ៖ <a download> មិនចូល Gallery ទេ — iOS ដាក់ចូល Files, Android ដាក់ចូល Downloads។
+       ផ្លូវតែមួយដែលចូល Gallery ពិតគឺ share sheet របស់ប្រព័ន្ធ (Save Image / រក្សាទុករូប)។
+       navigator.share() ត្រូវហៅភ្លាមៗពេលចុច — បើរង់ចាំ fetch ក្នុង handler
+       នោះ iOS Safari ចាត់ទុកថាលែងជាសកម្មភាពរបស់អ្នកប្រើ ហើយបដិសេធ។
+       ដូច្នេះទាញរូបទុកជាមុនតាំងពីទំព័របើក។ */
+    let qrFile = null;
+    if (window.File && navigator.canShare) {
+      const prefetch = function () {
+        fetch(url).then(function (r) { return r.ok ? r.blob() : null; })
+          .then(function (b) {
+            if (!b) return;
+            const f = new File([b], name, { type: b.type || 'image/jpeg' });
+            if (navigator.canShare({ files: [f] })) qrFile = f;
+          })
+          .catch(function () { /* បណ្ដាញដាច់ — ធ្លាក់ទៅផ្លូវ download ធម្មតា */ });
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(prefetch);
+      else setTimeout(prefetch, 1500);
+    }
+
     const canDownload = 'download' in document.createElement('a');
+
     btn.addEventListener('click', function (ev) {
-      if (!canDownload) {
-        // iOS ចាស់ៗ មិនទ្រាំ download — បើករូបឲ្យចុចឃោងរក្សាទុក
+      if (qrFile) {
         ev.preventDefault();
-        window.open(btn.getAttribute('href'), '_blank', 'noopener');
+        navigator.share({ files: [qrFile] }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;   // អ្នកប្រើបិទខ្លួនឯង
+          window.open(url, '_blank', 'noopener');
+          toast('ចុចឃោងលើរូប រួចជ្រើស «Save Image»');
+        });
+        return;
+      }
+      if (!canDownload) {
+        ev.preventDefault();
+        window.open(url, '_blank', 'noopener');
         toast('ចុចឃោងលើរូប រួចជ្រើស «Save Image»');
         return;
       }
