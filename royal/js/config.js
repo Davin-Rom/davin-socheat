@@ -34,7 +34,7 @@ const CONFIG = {
 
   /* ---------- 🎵 ចម្រៀង / MUSIC ---------- */
   music        : '../assets/audio/song.mp3',
-  autoPlayMusic: false,
+  autoPlayMusic: true,
 
   /* ---------- ✨ ផ្កាធ្លាក់ / PETALS ---------- */
   petalCount: 14
