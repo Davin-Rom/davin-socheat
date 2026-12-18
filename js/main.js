@@ -12,10 +12,22 @@
   const LANGS = ['km', 'en'];
   const LS_KEY = 'wlang';
 
+  /* អានតម្លៃពី ?name=... ឬ #name=...
+     Facebook/Messenger មិនផ្ញើផ្នែកក្រោយសញ្ញា '#' ទៅ server ទេ ដូច្នេះ
+     #g=1 និង #g=145 រាប់ជាតំណតែមួយចំពោះវា — រូបមើលជាមុនចេញភ្លាមៗគ្រប់លើក។
+     ?g=... ចាស់នៅដំណើរការដដែល។ */
+  function urlParam(name) {
+    try {
+      const s = new URLSearchParams(location.search).get(name);
+      if (s) return s;
+      return new URLSearchParams(location.hash.replace(/^#/, '')).get(name);
+    } catch (e) { return null; }
+  }
+
   function pickLang() {
     try {
-      const q = new URLSearchParams(location.search).get('lang');
-      if (q && LANGS.indexOf(q) > -1) return q;           // ?lang=en
+      const q = urlParam('lang');
+      if (q && LANGS.indexOf(q) > -1) return q;           // ?lang=en ឬ #lang=en
       const saved = localStorage.getItem(LS_KEY);
       if (saved && LANGS.indexOf(saved) > -1) return saved;
     } catch (e) {}
@@ -121,10 +133,9 @@
 
   /* ------------------- ឈ្មោះភ្ញៀវ ?to=... / guest name ------------------- */
   try {
-    const q    = new URLSearchParams(location.search);
-    const code = q.get('g');                       // ?g=7  — ខ្លី (ណែនាំ)
+    const code = urlParam('g');                    // ?g=7 ឬ #g=7 — ខ្លី (ណែនាំ)
     const list = window.GUESTS || {};
-    const name = (code && list[code]) || q.get('to') || '';   // ?to=ឈ្មោះ — បម្រុង
+    const name = (code && list[code]) || urlParam('to') || '';   // ?to=ឈ្មោះ — បម្រុង
     const g    = $('#guestName');
     if (name && g) {
       // '&' ជាប់ជាមួយពាក្យបន្ទាប់ ដើម្បីកុំឲ្យបាក់ជួរអាក្រក់
