@@ -76,9 +76,9 @@ window.I18N = {
     'en.head'            : 'Wedding Invitation',
     'en.body'            : 'Together with our families, we joyfully invite you to celebrate our wedding. Your presence and blessings would mean the world to us.',
     'qr.save'            : 'រក្សាទុករូប QR',
-    'qr.hint'            : 'ឬចុចឃោងលើរូប រួចជ្រើស «រក្សាទុករូប»',
+    'qr.hint'            : 'ឬចុចលើរូបឲ្យជាប់ រួចជ្រើស «រក្សាទុករូប»',
     'cover.bless'        : 'សិរីមង្គល',
-    'msg.qrLong'         : 'ចុចឃោងលើរូប រួចជ្រើស «Save Image»',
+    'msg.qrLong'         : 'ចុចលើរូបឲ្យជាប់ រួចជ្រើស «Save Image»',
     'msg.qrSave'         : 'កំពុងរក្សាទុករូប QR …',
 
     /* ---- ទីតាំង / VENUE ---- */
