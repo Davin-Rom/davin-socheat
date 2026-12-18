@@ -47,10 +47,11 @@ TPL = u"""<!DOCTYPE html>
 <meta name="description" content="{og_desc}">
 <link rel="image_src" href="{img}">
 <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
-<link rel="canonical" href="{target}">
+<link rel="canonical" href="{page_url}">
 
-<!-- បង្វែរទៅធៀបពិត -->
-<meta http-equiv="refresh" content="2; url={target}">
+<!-- បង្វែរទៅធៀបពិត — JS ប៉ុណ្ណោះ
+     （មិនប្រើ meta refresh ទេ — crawler របស់ Facebook ដើរតាមវា
+       រួចយក og tags ពីទំព័រគោល ធ្វើឲ្យបាត់ឧ្មោះភ្ញៀវក្នុង preview） -->
 <script>
 /* យក ?lang=en តាមទៅផង */
 var q = location.search ? '&' + location.search.slice(1) : '';
