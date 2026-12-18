@@ -479,8 +479,11 @@
     toastTimer = setTimeout(() => t2.classList.remove('show'), 2600);
   }
 
-  (function qrSave() {
-    const btn = $('#qrSaveBtn');
+  (function qrSaveAll() {
+    document.querySelectorAll('.qr-save').forEach(qrSave);
+  })();
+
+  function qrSave(btn) {
     if (!btn) return;
     const url  = btn.getAttribute('href');
     const name = btn.getAttribute('download') || 'KHQR.jpg';
@@ -525,7 +528,7 @@
       }
       toast(t('msg.qrSave'));
     });
-  })();
+  }
 
   /* បើកដោយស្វ័យប្រវត្តិបើគ្មានគម្រប / safety: no cover -> show main */
   if (!cover && main) { main.classList.add('show'); revealNow(); makePetals(); }

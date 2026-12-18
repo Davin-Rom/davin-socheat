@@ -90,6 +90,9 @@ window.I18N = {
     'qr.lead'          : 'សម្រាប់ញាតិមិត្តដែលនៅឆ្ងាយ អាចជូនពរតាម KHQR បាន',
     'qr.note'          : 'ស្កេនដោយកម្មវិធីធនាគារណាមួយដែលមាន KHQR',
     'qr.alt'           : 'KHQR ប្រព័ន្ធបាគង — DAVIN ROM',
+    'qr.alt2'          : 'KHQR ABA - SOCHEAT SIN',
+    'qr.nameGroom'     : 'រុំ ដាវីន',
+    'qr.nameBride'     : 'ស៊ិន សុជាតិ',
 
     /* ---- ទំនាក់ទំនង / CONTACT ---- */
     'contact.title'    : 'ទំនាក់ទំនង',
@@ -204,6 +207,9 @@ window.I18N = {
     'qr.lead'          : 'For family and friends far away, you may send your blessings via KHQR',
     'qr.note'          : 'Scan with any banking app that supports KHQR',
     'qr.alt'           : 'KHQR — Bakong — DAVIN ROM',
+    'qr.alt2'          : 'KHQR - ABA - SOCHEAT SIN',
+    'qr.nameGroom'     : 'Rom Davin',
+    'qr.nameBride'     : 'Sin Socheat',
 
     /* ---- CONTACT ---- */
     'contact.title'    : 'Contact',

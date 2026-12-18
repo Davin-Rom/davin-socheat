@@ -476,11 +476,18 @@ body::before{
 /* ---------- KHQR ---------- */
 .khqr-sec{text-align:center}
 .khqr-lead{font-size:.9rem;color:var(--ink-soft);margin-top:10px}
+.khqr-grid{display:grid;grid-template-columns:1fr;gap:26px;margin:16px auto 0;max-width:300px}
+.khqr-item{margin:0}
 .khqr-card{
-  margin:16px auto 0;max-width:300px;background:#fff;padding:10px;
+  margin:0;background:#fff;padding:10px;
   border:1px solid rgba(192,139,119,.35);border-radius:14px;box-shadow:var(--shadow);
 }
 .khqr-card img{width:100%;display:block;border-radius:8px}
+.khqr-name{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--maroon)}
+.khqr-item .btn-save{margin-top:10px}
+@media (min-width:560px){
+  .khqr-grid{grid-template-columns:1fr 1fr;max-width:660px;gap:24px;align-items:start}
+}
 .khqr-note{margin-top:10px;font-size:.8rem;color:var(--ink-soft)}
 
 /* កំណត់ចំណាំក្រោមអាល់ប៊ុម */
