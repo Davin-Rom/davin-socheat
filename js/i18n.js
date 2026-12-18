@@ -82,7 +82,7 @@ window.I18N = {
 
     /* ---- អាល់ប៊ុម / GALLERY ---- */
     'gal.title'        : 'អាល់ប៊ុមរូបភាព',
-    'gal.note'         : 'រូបថត pre-wedding នឹងបន្ថែមក្រោយ',
+    'gal.note'         : 'រូបថតមុនថ្ងៃមង្គលការ',
     'gal.empty'        : 'ដាក់រូបភាពក្នុងថត <code>assets/images/</code>',
 
     /* ---- អំណោយ / GIFT ---- */
@@ -196,7 +196,7 @@ window.I18N = {
 
     /* ---- GALLERY ---- */
     'gal.title'        : 'Photo Album',
-    'gal.note'         : 'Pre-wedding photos coming soon',
+    'gal.note'         : 'Our pre-wedding photo shoot',
     'gal.empty'        : 'Add photos to the <code>assets/images/</code> folder',
 
     /* ---- GIFT ---- */
