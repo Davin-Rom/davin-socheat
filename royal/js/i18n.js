@@ -89,7 +89,7 @@ window.I18N = {
     'loc.btn'          : 'មើលផែនទី',
 
     /* ---- អាល់ប៊ុម / GALLERY ---- */
-    'gal.title'        : 'អាល់ប៊ុមរូបភាព',
+    'gal.title'        : 'អាល់ប៊ុមរូបភាព និងវីដេអូ',
     'gal.note'         : 'រូបថតមុនថ្ងៃមង្គលការ',
     'gal.empty'        : 'ដាក់រូបភាពក្នុងថត <code>assets/images/</code>',
 
@@ -211,7 +211,7 @@ window.I18N = {
     'loc.btn'          : 'View Map',
 
     /* ---- GALLERY ---- */
-    'gal.title'        : 'Photo Album',
+    'gal.title'        : 'Photo & Video Album',
     'gal.note'         : 'Our pre-wedding photo shoot',
     'gal.empty'        : 'Add photos to the <code>assets/images/</code> folder',
 

@@ -370,6 +370,15 @@ body::before{
 .gallery > .g-item:last-child:nth-child(odd){
   grid-column:1 / -1; width:calc(50% - 5px); margin-inline:auto}
 .gallery-empty{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+/* ---------- VIDEO ក្នុងអាល់ប៊ុម ---------- */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.v-item{position:relative;overflow:hidden;border-radius:8px;
+        border:1px solid rgba(192,139,119,.3);background:#111;
+        box-shadow:0 6px 18px rgba(150,100,105,.12)}
+.v-item video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#111}
+@media (min-width:640px){.videos{gap:12px}}
+
+
 .gallery-empty code{background:var(--cream-2);padding:2px 6px;border-radius:4px;font-size:.8rem}
 
 /* ---------- CONTACT ---------- */
@@ -911,7 +920,7 @@ body:is([data-theme="olive"],[data-theme="cherry"]) .photo-fallback small{
 
 /* =========================================================
    🖼 រូបថតជាផ្ទៃខាងក្រោយ (ស្រអាប់ ~២៨%)
-   ប្ដូររូប៖ assets/images/bg-photo.jpg
+   ប្ដូររូប៖ assets/images/bg-photo-v2.jpg
    ប្ដូរកម្រិតស្រអាប់៖ កែលេខ .72 … .88 ខាងក្រោម
       លេខតូច = រូបច្បាស់ជាង · លេខធំ = រូបស្រអាប់ជាង
    ========================================================= */
@@ -922,7 +931,7 @@ body:is([data-theme="olive"],[data-theme="cherry"]) .main::before{
     linear-gradient(170deg, rgba(var(--page-rgb),.72) 0%,
                             rgba(var(--page-rgb),.80) 55%,
                             rgba(var(--page-rgb),.88) 100%),
-    url("../assets/images/bg-photo.jpg");
+    url("../assets/images/bg-photo-v2.jpg");
   background-size:cover, cover;
   background-position:center, center 18%;
   background-repeat:no-repeat, no-repeat;
@@ -938,7 +947,7 @@ body:is([data-theme="olive"],[data-theme="cherry"])
 body[data-theme="cherry"] .cover{
   background-image:
     linear-gradient(165deg, rgba(50,2,14,.74) 0%, rgba(42,2,9,.84) 100%),
-    url("../assets/images/bg-photo.jpg");
+    url("../assets/images/bg-photo-v2.jpg");
   background-size:cover, cover;
   background-position:center, center 18%;
   background-repeat:no-repeat, no-repeat;
@@ -947,7 +956,7 @@ body[data-theme="cherry"] .cover{
 body[data-theme="olive"] .cover{
   background-image:
     linear-gradient(165deg, rgba(54,53,9,.74) 0%, rgba(46,45,7,.84) 100%),
-    url("../assets/images/bg-photo.jpg");
+    url("../assets/images/bg-photo-v2.jpg");
   background-size:cover, cover;
   background-position:center, center 18%;
   background-repeat:no-repeat, no-repeat;

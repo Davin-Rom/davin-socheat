@@ -253,6 +253,15 @@ body::before{
 .gallery > .g-item:last-child:nth-child(odd){
   grid-column:1 / -1; width:calc(50% - 5px); margin-inline:auto}
 .gallery-empty{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+/* ---------- VIDEO ក្នុងអាល់ប៊ុម ---------- */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.v-item{position:relative;overflow:hidden;border-radius:8px;
+        border:1px solid rgba(192,139,119,.3);background:#111;
+        box-shadow:0 6px 18px rgba(150,100,105,.12)}
+.v-item video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#111}
+@media (min-width:640px){.videos{gap:12px}}
+
+
 .gallery-empty code{background:var(--cream-2);padding:2px 6px;border-radius:4px;font-size:.8rem}
 
 /* ---------- CONTACT ---------- */

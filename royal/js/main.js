@@ -272,6 +272,22 @@
     });
   }
 
+  /* ចាក់វីដេអូ -> ផ្អាកចម្រៀង (កុំឲ្យឮពីរជាន់គ្នា) + វីដេអូមួយម្ដង */
+  (function videoVsMusic() {
+    const vids = document.querySelectorAll('video');
+    if (!vids.length) return;
+    vids.forEach(function (v) {
+      v.addEventListener('play', function () {
+        vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+        if (bgm && !bgm.paused) {
+          bgm.pause();
+          userPaused = true;   // កុំឲ្យការប៉ះលើកក្រោយបើកចម្រៀងវិញ
+          setBtn(false);
+        }
+      });
+    });
+  })();
+
   /* ------------------- បើកធៀប / open the invitation ------------------- */
   const cover = $('#cover');
   const main = $('#main');
